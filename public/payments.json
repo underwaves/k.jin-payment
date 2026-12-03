@@ -1,0 +1,230 @@
+{
+  "_comment_guide": "=== ไฟล์ตั้งค่าข้อมูลร้าน sweetiecherry (แก้ไขได้ทั้งหมดจากหลังบ้าน /admin) ===",
+  "theme": {
+    "buttonStyle": "biscuit",
+    "primaryColor": "#D6336C",
+    "deepColor": "#C8274F",
+    "pastelColor": "#FFD6E5",
+    "midColor": "#FFB8D0",
+    "bgColor": "#FFF5FA",
+    "textColor": "#7A2E45",
+    "showFloatingDecor": true,
+    "showStickers": true,
+    "showGinghamBg": true
+  },
+  "sections": {
+    "warnings": true,
+    "memo": true,
+    "channels": true,
+    "steps": true,
+    "receipt": true,
+    "conditions": true,
+    "faq": true
+  },
+  "shop": {
+    "name": "sweetiecherry",
+    "brandTag": "How to pay cutie 🍒",
+    "pageTitle": "sweetiecherry 🍒 | รวมช่องทางการชำระเงิน (How to pay cutie)",
+    "ownerAlias": "ร้านคุณจิน",
+    "logoImage": "assets/stickers/bread-cat.webp",
+    "heroTitle": "How to pay cutie",
+    "heroBadge": "👻 Sweet & Spooky Pay 🎃",
+    "welcomeMessage": "ยินดีต้อนรับสู่ช่องทางชำระเงินร้าน sweetiecherry 🍒 เลือกช่องทางที่สะดวก คัดลอกเลขบัญชี แล้วอย่าลืมโน้ตสลิปก่อนโอนนะคะ~",
+    "bannerWebp": "assets/banner.webp",
+    "bannerFallback": "assets/banner.jpg",
+    "accountNamePrefix": "Name Account :",
+    "accountName": "Pimpisa N.",
+    "verifiedBadge": "✓ บัญชีร้านแท้",
+    "memoHeading": "📝 บันทึกช่วยจำ (โน้ตสลิปก่อนโอน)",
+    "memoRequiredBadge": "บังคับระบุทุกยอดโอน ✨",
+    "memoPrefix": "กำกับสลิป :",
+    "slipMemo": "ใช้บริการร้านคุณจิน",
+    "memoCopyBtnText": "คัดลอกข้อความโน้ตสลิป",
+    "toastCopiedTitle": "คัดลอกแล้ว 🍒",
+    "footerLogo": "🍒 sweetiecherry 🎀",
+    "footerTagline": "Thank you for your support ~ ขอบคุณที่อุดหนุนร้านคุณจินนะคะ",
+    "footerCopyright": "© 2026 sweetiecherry (Pimpisa N.) All rights reserved. 👻🎃🧁"
+  },
+  "texts": {
+    "channelsTitle": "🎀 ช่องทางการชำระเงิน 🍒",
+    "channelsSubtitle": "เลือกช่องทางที่สะดวก กดคัดลอกเลขบัญชีหรือดาวน์โหลด QR ได้เลยค่ะ",
+    "stepsTitle": "🎃 ขั้นตอนการชำระเงิน 4 ขั้นตอน 👻",
+    "stepsSubtitle": "ทำตามขั้นตอนนี้เพื่อให้แอดมินตรวจสอบยอดได้ไวที่สุดนะคะ",
+    "conditionsTitle": "📌 เงื่อนไขการชำระเงิน",
+    "conditionsSubtitle": "ข้อตกลงและเวลาทำการของร้าน sweetiecherry",
+    "faqTitle": "🐰 คำถามที่พบบ่อย (FAQ) 💭",
+    "faqSubtitle": "กดที่หัวข้อคำถามเพื่อเปิดอ่านคำตอบได้เลยค่ะ"
+  },
+  "receipt": {
+    "sectionTitle": "💌 แจ้งโอนเงิน & ส่งสลิป",
+    "sectionSubtitle": "กรอกข้อมูลด้านล่างเพื่อสร้างใบเสร็จร้าน sweetiecherry แล้วกดส่งสลิปทาง LINE ได้เลยค่ะ",
+    "previewTitle": "🧾 ใบเสร็จร้าน sweetiecherry",
+    "previewHint": "อัปเดตอัตโนมัติ • บันทึกเป็นรูปได้",
+    "mascotImage": "assets/stickers/cookie-tin-cat.webp",
+    "brandSubtitle": "SWEET & SPOOKY PATISSERIE • K.JIN SHOP",
+    "serialPrefix": "SC",
+    "stampTop": "🍒 SWEETIE 🍒",
+    "stampMid": "CUTIE PAY",
+    "stampBot": "★ VERIFIED ★",
+    "thankYouText": "THANK YOU CUTIE ♡ ขอบคุณที่อุดหนุนร้านคุณจินนะคะ 👻🧁",
+    "placeholderName": "เช่น คุณเชอร์รี่ (@cherry_cute)",
+    "placeholderOrder": "เช่น คอมมิชชันรูปโปรไฟล์ / ออเดอร์ #01",
+    "placeholderAmount": "เช่น 350"
+  },
+  "warnings": [
+    {
+      "icon": "❗",
+      "badge": "สำคัญมาก!",
+      "title": "อย่าลืมโน้ตสลิป!",
+      "subtitle": "ระบุ \"ใช้บริการร้านคุณจิน\" ในช่องบันทึกช่วยจำทุกครั้ง"
+    },
+    {
+      "icon": "🔍",
+      "badge": "เช็กก่อนโอน",
+      "title": "โอนก่อนตรวจสอบชื่อบัญชีทุกครั้ง",
+      "subtitle": "ชื่อบัญชีปลายทางต้องเป็น Pimpisa N. เท่านั้น"
+    }
+  ],
+  "channels": [
+    {
+      "id": "promptpay-qr",
+      "category": "qr",
+      "categoryLabel": "สแกน QR",
+      "name": "สแกน QR (PromptPay)",
+      "subName": "สแกนจ่ายได้ทุกธนาคาร",
+      "badgeText": "Scan",
+      "accountName": "Pimpisa N.",
+      "accountNumber": "064-157-8955",
+      "copyValue": "0641578955",
+      "copyButtonText": "คัดลอกเลขบัญชี",
+      "qrImageWebp": "assets/qr-code.webp",
+      "qrImagePng": "assets/qr-code.png",
+      "qrDownloadName": "sweetiecherry-qr-payment.png",
+      "color": "#D6336C",
+      "enabled": true,
+      "disabledReason": "ปิดปรับปรุงระบบสแกน QR ชั่วคราว กรุณาโอนผ่านเลขบัญชีแทนนะคะ"
+    },
+    {
+      "id": "kbank",
+      "category": "bank",
+      "categoryLabel": "ธนาคาร",
+      "name": "K Plus (กสิกรไทย)",
+      "subName": "ธนาคารกสิกรไทย (KBANK)",
+      "badgeText": "K Plus",
+      "accountName": "Pimpisa N.",
+      "accountNumber": "156-8-61837-4",
+      "copyValue": "1568618374",
+      "copyButtonText": "คัดลอกเลขบัญชี",
+      "color": "#138F2D",
+      "enabled": true,
+      "disabledReason": "บัญชีธนาคารปิดปรับปรุงชั่วคราว"
+    },
+    {
+      "id": "truemoney",
+      "category": "wallet",
+      "categoryLabel": "วอลเล็ต",
+      "name": "Wallet (TrueMoney)",
+      "subName": "ทรูมันนี่ วอลเล็ท",
+      "badgeText": "WALLET",
+      "accountName": "Pimpisa N.",
+      "accountNumber": "064-157-8955",
+      "copyValue": "0641578955",
+      "copyButtonText": "คัดลอกเลขบัญชี",
+      "color": "#FF6B00",
+      "enabled": true,
+      "disabledReason": "วอลเล็ตปิดรับโอนชั่วคราว"
+    }
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "icon": "🍒",
+      "sticker": "assets/stickers/cookie-tin-cat.webp",
+      "title": "เลือกช่องทาง",
+      "desc": "เลือกสแกน QR, โอนผ่าน K Plus หรือ TrueMoney Wallet"
+    },
+    {
+      "number": 2,
+      "icon": "📝",
+      "sticker": "assets/stickers/cocoa-cat.webp",
+      "title": "โอนเงินพร้อมโน้ตสลิป",
+      "desc": "เช็กชื่อ Pimpisa N. และใส่บันทึกช่วยจำ \"ใช้บริการร้านคุณจิน\""
+    },
+    {
+      "number": 3,
+      "icon": "💌",
+      "sticker": "assets/stickers/earmuff-cat.webp",
+      "title": "ส่งสลิป",
+      "desc": "ส่งภาพสลิปที่มี QR Code ชัดเจนพร้อมแจ้งชื่อ/ออเดอร์ในแชท"
+    },
+    {
+      "number": 4,
+      "icon": "✨",
+      "sticker": "assets/stickers/cat-house.webp",
+      "title": "รอยืนยัน",
+      "desc": "รอแอดมินตรวจสอบยอดและยืนยันออเดอร์สักครู่นะคะ"
+    }
+  ],
+  "contacts": {
+    "_comment": "แก้ไขไอดี LINE และลิงก์โซเชียลมีเดียของร้านได้ที่นี่",
+    "showLine": true,
+    "lineId": "@sweetiecherry",
+    "lineUrl": "https://line.me/R/ti/p/@sweetiecherry",
+    "showFacebook": true,
+    "facebookName": "sweetiecherry",
+    "facebookUrl": "https://facebook.com/",
+    "showInstagram": true,
+    "instagramName": "sweetiecherry",
+    "instagramUrl": "https://instagram.com/",
+    "showX": true,
+    "xName": "@sweetiecherry",
+    "xUrl": "https://x.com/",
+    "showTiktok": false,
+    "tiktokName": "@sweetiecherry",
+    "tiktokUrl": "https://tiktok.com/"
+  },
+  "slipTemplate": {
+    "defaultChannel": "K Plus (กสิกรไทย)",
+    "noteText": "ใช้บริการร้านคุณจิน"
+  },
+  "conditions": [
+    {
+      "icon": "🚫",
+      "title": "นโยบายการคืนเงิน",
+      "text": "เมื่อชำระเงินและยืนยันออเดอร์แล้ว ขอสงวนสิทธิ์ไม่รับยกเลิกหรือคืนเงินทุกกรณี (ยกเว้นกรณีร้านไม่สามารถให้บริการได้)"
+    },
+    {
+      "icon": "⏰",
+      "title": "ระยะเวลาตรวจสอบและยืนยันยอด",
+      "text": "แอดมินตรวจสอบสลิปและยืนยันยอดภายใน 5–15 นาที (ช่วงคิวหนาแน่นอาจใช้เวลาไม่เกิน 30 นาที)"
+    },
+    {
+      "icon": "🌸",
+      "title": "เวลาทำการของร้าน",
+      "text": "เปิดให้บริการทุกวัน เวลา 10:00 – 23:00 น. (โอนนอกเวลาทำการ แอดมินจะรีบยืนยันให้ทันทีในวันถัดไปค่ะ)"
+    },
+    {
+      "icon": "📌",
+      "title": "ข้อกำหนดเรื่องสลิปโอนเงิน",
+      "text": "กรุณาส่งสลิปที่มี QR Code ตรวจสอบได้ชัดเจน และห้ามตัดต่อหรือปกปิดข้อมูลสำคัญบนสลิป"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "ทำไมต้องใส่บันทึกช่วยจำ \"ใช้บริการร้านคุณจิน\" ในสลิป?",
+      "answer": "เพื่อป้องกันมิจฉาชีพแอบอ้างนำสลิปไปใช้ซ้ำ และช่วยให้แอดมินตรวจสอบยืนยันยอดของลูกค้าได้รวดเร็วและถูกต้องค่ะ 🍒"
+    },
+    {
+      "question": "ถ้าลืมใส่โน้ตสลิป (บันทึกช่วยจำ) ต้องทำอย่างไร?",
+      "answer": "หากโอนเงินแล้วลืมใส่บันทึกช่วยจำ ให้ทักแจ้งแอดมินทาง LINE หรือ Facebook ทันที พร้อมส่งหลักฐานหน้าประวัติการโอนเพิ่มเติมค่ะ"
+    },
+    {
+      "question": "โอนเข้า TrueMoney Wallet มีค่าธรรมเนียมเพิ่มเติมไหม?",
+      "answer": "ลูกค้าสามารถโอนตามยอดที่แจ้งได้เลยค่ะ หากมีเงื่อนไขพิเศษแอดมินจะแจ้งให้ทราบก่อนสรุปยอดนะคะ"
+    },
+    {
+      "question": "สแกน QR Code จากมือถือเครื่องเดียวทำอย่างไร?",
+      "answer": "กดปุ่ม \"ดาวน์โหลด QR\" ในการ์ดด้านบนเพื่อบันทึกรูปลงเครื่อง แล้วเปิดแอปธนาคาร เลือกเมนู \"สแกน\" → \"เลือกรูปภาพจากอัลบั้ม\" ได้เลยค่ะ ✨"
+    }
+  ]
+}

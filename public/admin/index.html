@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ระบบหลังบ้าน (แก้ได้ทุกอย่าง) | sweetiecherry 🍒</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍒</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <div class="scallop-top" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       หน้าเข้าสู่ระบบหลังบ้าน (Login View)
+       ========================================================= -->
+  <section id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <img src="/assets/stickers/bread-cat.webp" alt="" class="login-sticker" width="90" height="81" />
+      <h1 class="login-title">หลังบ้าน sweetiecherry 🍒</h1>
+      <p class="login-subtitle">กรอกรหัสผ่านเพื่อแก้ไขสี ธีม ปุ่ม ช่องทางชำระเงิน ใบเสร็จ และข้อความทุกจุดบนเว็บ</p>
+
+      <form id="login-form" class="login-form">
+        <label class="field-group">
+          <span class="field-label">🔒 รหัสผ่านแอดมิน</span>
+          <input
+            type="password"
+            id="admin-password-input"
+            class="admin-input"
+            placeholder="กรอกรหัสผ่านหลังบ้าน"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+        <p id="login-error" class="error-text" role="alert" hidden></p>
+        <button type="submit" id="login-submit-btn" class="btn-cherry btn-full">
+          <span>✨ เข้าสู่ระบบหลังบ้าน</span>
+        </button>
+      </form>
+
+      <a href="/" class="back-home-link">← กลับไปดูหน้าเว็บชำระเงิน</a>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       หน้าแดชบอร์ดหลังบ้าน (Dashboard View - แก้ได้ทุกอย่าง)
+       ========================================================= -->
+  <div id="dashboard-view" class="dashboard-wrapper" hidden>
+    <header class="admin-header">
+      <div class="admin-container header-row">
+        <div class="header-brand">
+          <img src="/assets/stickers/cookie-tin-cat.webp" alt="" class="header-sticker" width="54" height="29" />
+          <div>
+            <h1 class="header-title">หลังบ้าน sweetiecherry</h1>
+            <p class="header-sub" id="last-updated-label">แก้ไขได้ทุกส่วน • บันทึกแล้วอัปเดตหน้าเว็บทันที</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a href="/" target="_blank" rel="noopener noreferrer" class="btn-soft">👀 ดูหน้าเว็บ</a>
+          <button type="button" id="logout-btn" class="btn-outline">🚪 ออกจากระบบ</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-container admin-main">
+      <!-- แท็บเมนูหลังบ้าน 7 หมวดครบทุกส่วนของเว็บ -->
+      <nav class="admin-tabs" role="tablist" aria-label="หมวดหมู่การตั้งค่า">
+        <button type="button" class="admin-tab active" data-tab="shop">🏪 ร้าน &amp; ข้อความ</button>
+        <button type="button" class="admin-tab" data-tab="theme">🎨 ธีม สี &amp; ปุ่ม</button>
+        <button type="button" class="admin-tab" data-tab="channels">💳 ช่องทางชำระเงิน</button>
+        <button type="button" class="admin-tab" data-tab="receipt">🧾 ใบเสร็จร้าน</button>
+        <button type="button" class="admin-tab" data-tab="warnings">⚠️ คำเตือน &amp; ขั้นตอน</button>
+        <button type="button" class="admin-tab" data-tab="contacts">💌 ติดต่อร้าน</button>
+        <button type="button" class="admin-tab" data-tab="extras">📌 เงื่อนไข &amp; FAQ</button>
+      </nav>
+
+      <!-- =======================================================
+           TAB 1: ข้อมูลร้าน, Header, Hero, กล่องโน้ตสลิป & Footer
+           ======================================================= -->
+      <section class="tab-panel active" data-panel="shop">
+        <div class="admin-card">
+          <h2 class="card-title">🏪 Header &amp; ส่วนหัวหน้าเว็บ (Hero)</h2>
+          <div class="form-grid-2">
+            <label class="field-group">
+              <span class="field-label">ชื่อร้าน (Header &amp; ใบเสร็จ)</span>
+              <input type="text" id="shop-name" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">คำโปรยเล็กใต้ชื่อร้าน (Header)</span>
+              <input type="text" id="shop-brand-tag" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">ชื่อแท็บเบราว์เซอร์ (Page Title)</span>
+              <input type="text" id="shop-page-title" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">หัวข้อหลัก (Hero Title)</span>
+              <input type="text" id="shop-hero-title" class="admin-input" />
+            </label>
+          </div>
+
+          <label class="field-group">
+            <span class="field-label">ข้อความต้อนรับใต้หัวข้อ Hero</span>
+            <textarea id="shop-welcome" class="admin-textarea" rows="3"></textarea>
+          </label>
+
+          <div class="form-grid-2">
+            <label class="field-group">
+              <span class="field-label">ป้ายลอยมุมล่างรูปแบนเนอร์</span>
+              <input type="text" id="shop-hero-badge" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">ข้อความหน้าชื่อบัญชี (เช่น Name Account :)</span>
+              <input type="text" id="shop-account-prefix" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">ชื่อบัญชีหลัก (แสดงบนป้ายเด่นหน้าแรก)</span>
+              <input type="text" id="shop-account-name" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">ป้ายยืนยันบัญชี (เช่น ✓ บัญชีร้านแท้)</span>
+              <input type="text" id="shop-verified-badge" class="admin-input" />
+            </label>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h2 class="card-title">📝 กล่องบันทึกช่วยจำ (โน้ตสลิป) &amp; ป้ายแจ้งเตือนคัดลอก</h2>
+          <div class="form-grid-2">
+            <label class="field-group">
+              <span class="field-label">หัวข้อกล่องบันทึกช่วยจำ</span>
+              <input type="text" id="shop-memo-heading" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">ป้ายเน้นมุมขวาบน</span>
+              <input type="text" id="shop-memo-required" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">คำนำหน้าโน้ตสลิป (เช่น กำกับสลิป :)</span>
+              <input type="text" id="shop-memo-prefix" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">ข้อความโน้ตสลิปที่ลูกค้าจะคัดลอก</span>
+              <input type="text" id="shop-slip-memo" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">ข้อความบนปุ่มคัดลอกโน้ตสลิป</span>
+              <input type="text" id="shop-memo-btn" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">ข้อความ Toast เมื่อลูกค้ากดคัดลอกสำเร็จ</span>
+              <input type="text" id="shop-toast-title" class="admin-input" />
+            </label>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h2 class="card-title">🖼️ รูปโลโก้ร้าน &amp; แบนเนอร์หลัก</h2>
+          <div class="media-upload-row">
+            <img id="logo-preview" src="/assets/stickers/bread-cat.webp" alt="ตัวอย่างโลโก้" class="qr-preview-img" />
+            <div class="media-upload-controls">
+              <span class="field-label">ไอคอนโลโก้มุมซ้ายบน (Header)</span>
+              <select id="logo-sticker-select" class="admin-select"></select>
+              <label class="btn-soft upload-label">
+                <span>📤 อัปโหลดโลโก้เอง</span>
+                <input type="file" id="logo-file-input" accept="image/png,image/jpeg,image/webp" hidden />
+              </label>
+              <span id="logo-upload-status" class="upload-status"></span>
+            </div>
+          </div>
+
+          <hr class="soft-divider" />
+
+          <div class="media-upload-row">
+            <img id="banner-preview" src="/assets/banner.jpg" alt="ตัวอย่างแบนเนอร์" class="banner-preview-img" />
+            <div class="media-upload-controls">
+              <span class="field-label">รูปแบนเนอร์หลักหน้าแรก (Hero)</span>
+              <p class="helper-text">รองรับ PNG, JPG หรือ WebP ขนาดไม่เกิน 4 MB</p>
+              <label class="btn-soft upload-label">
+                <span>📤 เลือกรูปแบนเนอร์ใหม่</span>
+                <input type="file" id="banner-file-input" accept="image/png,image/jpeg,image/webp" hidden />
+              </label>
+              <span id="banner-upload-status" class="upload-status"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h2 class="card-title">🎀 ส่วนท้ายเว็บ (Footer)</h2>
+          <div class="form-grid-2">
+            <label class="field-group">
+              <span class="field-label">หัวข้อโลโก้ท้ายเว็บ</span>
+              <input type="text" id="shop-footer-logo" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">ข้อความขอบคุณท้ายเว็บ</span>
+              <input type="text" id="shop-footer-tagline" class="admin-input" />
+            </label>
+          </div>
+          <label class="field-group">
+            <span class="field-label">ข้อความลิขสิทธิ์ (Copyright)</span>
+            <input type="text" id="shop-footer-copyright" class="admin-input" />
+          </label>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           TAB 2: ธีมสี สไตล์ปุ่ม และเปิด/ปิดแต่ละส่วนของหน้าเว็บ
+           ======================================================= -->
+      <section class="tab-panel" data-panel="theme">
+        <div class="admin-card">
+          <h2 class="card-title">✨ สไตล์ปุ่มกดทั้งเว็บ</h2>
+          <p class="helper-text">เลือกสไตล์ปุ่มที่เข้ากับอารมณ์ร้าน sweetiecherry ได้เลย</p>
+          <div class="button-style-grid" id="button-style-picker">
+            <label class="style-choice-card">
+              <input type="radio" name="buttonStyle" value="biscuit" />
+              <div class="style-choice-body">
+                <strong>🍪 บิสกิตเส้นวาดมือ (แนะนำ)</strong>
+                <span>เส้นตัดสีน้ำตาลเบอร์รีเข้าธีมสติกเกอร์น้องแมวเบเกอรี่</span>
+              </div>
+            </label>
+            <label class="style-choice-card">
+              <input type="radio" name="buttonStyle" value="ribbon" />
+              <div class="style-choice-body">
+                <strong>🎀 ริบบิ้นผ้าตาราง Gingham</strong>
+                <span>ปุ่มลายผ้าตารางชมพู-แดงขอบขาวน่ารักหวานจัดเต็ม</span>
+              </div>
+            </label>
+            <label class="style-choice-card">
+              <input type="radio" name="buttonStyle" value="macaron" />
+              <div class="style-choice-body">
+                <strong>🍬 มาการองชมพู 3D</strong>
+                <span>ปุ่มมนกลมขอบขาวหนา เงานุ่มละมุนสไตล์ลูกกวาด</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h2 class="card-title">🎨 ชุดสีของเว็บไซต์</h2>
+          <div class="preset-swatches">
+            <button type="button" class="preset-chip" data-preset="cherry">🍒 Cherry Pink (เดิม)</button>
+            <button type="button" class="preset-chip" data-preset="strawberry">🍓 Strawberry Milk</button>
+            <button type="button" class="preset-chip" data-preset="lavender">🍇 Berry Lavender</button>
+            <button type="button" class="preset-chip" data-preset="peach">🍑 Peach Bakery</button>
+          </div>
+
+          <div class="color-grid">
+            <label class="color-field">
+              <span>สีหลัก (Primary)</span>
+              <div class="color-input-wrap">
+                <input type="color" id="theme-primary" />
+                <code id="theme-primary-hex">#D6336C</code>
+              </div>
+            </label>
+            <label class="color-field">
+              <span>สีหลักเข้ม (Deep)</span>
+              <div class="color-input-wrap">
+                <input type="color" id="theme-deep" />
+                <code id="theme-deep-hex">#C8274F</code>
+              </div>
+            </label>
+            <label class="color-field">
+              <span>สีชมพูพาสเทล (Pastel)</span>
+              <div class="color-input-wrap">
+                <input type="color" id="theme-pastel" />
+                <code id="theme-pastel-hex">#FFD6E5</code>
+              </div>
+            </label>
+            <label class="color-field">
+              <span>สีชมพูกลาง (Accent)</span>
+              <div class="color-input-wrap">
+                <input type="color" id="theme-mid" />
+                <code id="theme-mid-hex">#FFB8D0</code>
+              </div>
+            </label>
+            <label class="color-field">
+              <span>สีพื้นหลังเว็บ (Background)</span>
+              <div class="color-input-wrap">
+                <input type="color" id="theme-bg" />
+                <code id="theme-bg-hex">#FFF5FA</code>
+              </div>
+            </label>
+            <label class="color-field">
+              <span>สีตัวอักษรหลัก (Text)</span>
+              <div class="color-input-wrap">
+                <input type="color" id="theme-text" />
+                <code id="theme-text-hex">#7A2E45</code>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h2 class="card-title">🧩 เปิด / ปิดของตกแต่งและแต่ละโซนบนหน้าเว็บ</h2>
+          <div class="toggles-grid">
+            <label class="toggle-row">
+              <span>👻 สติกเกอร์ลอยตกแต่งพื้นหลัง</span>
+              <input type="checkbox" id="toggle-floating-decor" class="cute-switch" />
+            </label>
+            <label class="toggle-row">
+              <span>🐱 สติกเกอร์น้องแมวบนการ์ดต่างๆ</span>
+              <input type="checkbox" id="toggle-stickers" class="cute-switch" />
+            </label>
+            <label class="toggle-row">
+              <span>🏁 พื้นหลังลายตาราง Gingham</span>
+              <input type="checkbox" id="toggle-gingham-bg" class="cute-switch" />
+            </label>
+            <label class="toggle-row">
+              <span>☁️ แสดงโซนคำเตือนก้อนเมฆ</span>
+              <input type="checkbox" id="sec-warnings" class="cute-switch" />
+            </label>
+            <label class="toggle-row">
+              <span>📝 แสดงกล่องบันทึกช่วยจำ (โน้ตสลิป)</span>
+              <input type="checkbox" id="sec-memo" class="cute-switch" />
+            </label>
+            <label class="toggle-row">
+              <span>💳 แสดงโซนช่องทางการชำระเงิน</span>
+              <input type="checkbox" id="sec-channels" class="cute-switch" />
+            </label>
+            <label class="toggle-row">
+              <span>🐾 แสดงโซนขั้นตอนการชำระเงิน</span>
+              <input type="checkbox" id="sec-steps" class="cute-switch" />
+            </label>
+            <label class="toggle-row">
+              <span>🧾 แสดงโซนใบเสร็จ &amp; ส่งสลิป</span>
+              <input type="checkbox" id="sec-receipt" class="cute-switch" />
+            </label>
+            <label class="toggle-row">
+              <span>📌 แสดงโซนเงื่อนไขการชำระเงิน</span>
+              <input type="checkbox" id="sec-conditions" class="cute-switch" />
+            </label>
+            <label class="toggle-row">
+              <span>❓ แสดงโซนคำถามที่พบบ่อย (FAQ)</span>
+              <input type="checkbox" id="sec-faq" class="cute-switch" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           TAB 3: ช่องทางการชำระเงิน (เพิ่ม/ลบ/เรียงลำดับ/QR แยกช่องทาง)
+           ======================================================= -->
+      <section class="tab-panel" data-panel="channels">
+        <div class="admin-card">
+          <h2 class="card-title">🏷️ หัวข้อโซนช่องทางการชำระเงิน</h2>
+          <div class="form-grid-2">
+            <label class="field-group">
+              <span class="field-label">หัวข้อหลัก</span>
+              <input type="text" id="text-channels-title" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">คำอธิบายใต้หัวข้อ</span>
+              <input type="text" id="text-channels-sub" class="admin-input" />
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-top-row">
+          <div>
+            <h2 class="card-title">💳 รายการช่องทางการชำระเงิน</h2>
+            <p class="helper-text">เปิด/ปิดชั่วคราว เลื่อนลำดับ แก้เลขบัญชี ข้อความปุ่ม หรืออัปโหลด QR แยกเฉพาะช่องทางได้ทันที</p>
+          </div>
+          <button type="button" id="add-channel-btn" class="btn-soft">➕ เพิ่มช่องทางใหม่</button>
+        </div>
+
+        <div id="channels-editor-list" class="editor-stack"></div>
+      </section>
+
+      <!-- =======================================================
+           TAB 4: ใบเสร็จเอกลักษณ์ร้าน sweetiecherry
+           ======================================================= -->
+      <section class="tab-panel" data-panel="receipt">
+        <div class="admin-card">
+          <h2 class="card-title">🧾 ปรับแต่งใบเสร็จเอกลักษณ์ร้าน</h2>
+          <div class="form-grid-2">
+            <label class="field-group">
+              <span class="field-label">หัวข้อโซนแจ้งโอนเงิน</span>
+              <input type="text" id="receipt-section-title" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">คำอธิบายใต้หัวข้อโซนแจ้งโอน</span>
+              <input type="text" id="receipt-section-sub" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">หัวข้อเหนือกล่องใบเสร็จ</span>
+              <input type="text" id="receipt-preview-title" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">คำใบ้เล็กมุมขวาเหนือใบเสร็จ</span>
+              <input type="text" id="receipt-preview-hint" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">ซับไตเติลใต้โลโก้บนกระดาษใบเสร็จ</span>
+              <input type="text" id="receipt-brand-sub" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">รหัสนำหน้าเลขที่ใบเสร็จ (เช่น SC → #SC-...)</span>
+              <input type="text" id="receipt-serial-prefix" class="admin-input" maxlength="10" />
+            </label>
+          </div>
+
+          <div class="form-grid-3">
+            <label class="field-group">
+              <span class="field-label">ตราปั๊มบรรทัดบน</span>
+              <input type="text" id="receipt-stamp-top" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">ตราปั๊มบรรทัดกลาง</span>
+              <input type="text" id="receipt-stamp-mid" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">ตราปั๊มบรรทัดล่าง</span>
+              <input type="text" id="receipt-stamp-bot" class="admin-input" />
+            </label>
+          </div>
+
+          <label class="field-group">
+            <span class="field-label">ข้อความขอบคุณท้ายใบเสร็จ (แสดงทั้งบนเว็บและภาพ PNG)</span>
+            <input type="text" id="receipt-thankyou" class="admin-input" />
+          </label>
+
+          <hr class="soft-divider" />
+
+          <div class="media-upload-row">
+            <img id="receipt-mascot-preview" src="/assets/stickers/cookie-tin-cat.webp" alt="มาสคอตใบเสร็จ" class="qr-preview-img" />
+            <div class="media-upload-controls">
+              <span class="field-label">🐱 มาสคอตบนหัวใบเสร็จ</span>
+              <select id="receipt-mascot-select" class="admin-select"></select>
+              <label class="btn-soft upload-label">
+                <span>📤 อัปโหลดรูปมาสคอตใหม่</span>
+                <input type="file" id="receipt-mascot-file" accept="image/png,image/jpeg,image/webp" hidden />
+              </label>
+              <span id="receipt-mascot-status" class="upload-status"></span>
+            </div>
+          </div>
+
+          <hr class="soft-divider" />
+
+          <h3 class="sub-card-title">ตัวอย่างคำแนะนำในช่องกรอกข้อมูลลูกค้า</h3>
+          <div class="form-grid-3">
+            <label class="field-group">
+              <span class="field-label">ช่องชื่อลูกค้า</span>
+              <input type="text" id="receipt-ph-name" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">ช่องรายการออเดอร์</span>
+              <input type="text" id="receipt-ph-order" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">ช่องยอดโอน</span>
+              <input type="text" id="receipt-ph-amount" class="admin-input" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           TAB 5: คำเตือนก้อนเมฆ & ขั้นตอนการชำระเงิน
+           ======================================================= -->
+      <section class="tab-panel" data-panel="warnings">
+        <div class="admin-card">
+          <div class="panel-top-row">
+            <h2 class="card-title">☁️ ป้ายคำเตือนก้อนเมฆ</h2>
+            <button type="button" id="add-warning-btn" class="btn-soft">➕ เพิ่มคำเตือน</button>
+          </div>
+          <div id="warnings-editor-list" class="editor-stack"></div>
+        </div>
+
+        <div class="admin-card">
+          <div class="panel-top-row">
+            <h2 class="card-title">🐾 ขั้นตอนการชำระเงิน</h2>
+            <button type="button" id="add-step-btn" class="btn-soft">➕ เพิ่มขั้นตอน</button>
+          </div>
+          <div class="form-grid-2">
+            <label class="field-group">
+              <span class="field-label">หัวข้อโซนขั้นตอน</span>
+              <input type="text" id="text-steps-title" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">คำอธิบายใต้หัวข้อ</span>
+              <input type="text" id="text-steps-sub" class="admin-input" />
+            </label>
+          </div>
+          <div id="steps-editor-list" class="editor-stack"></div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           TAB 6: ช่องทางติดต่อร้าน (เปิด/ปิดได้ทุกแพลตฟอร์ม + TikTok)
+           ======================================================= -->
+      <section class="tab-panel" data-panel="contacts">
+        <div class="admin-card">
+          <h2 class="card-title">💌 ช่องทางติดต่อ &amp; ส่งสลิป</h2>
+          <p class="helper-text">สามารถเปิด/ปิดการแสดงปุ่มแต่ละแพลตฟอร์มแยกกันได้ค่ะ</p>
+
+          <div class="item-box">
+            <div class="item-box-header">
+              <span class="item-box-title">💬 LINE Official / LINE ร้าน</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="contact-show-line" />
+                <span>แสดงปุ่ม LINE</span>
+              </label>
+            </div>
+            <div class="form-grid-2">
+              <label class="field-group">
+                <span class="field-label">LINE ID (เช่น @sweetiecherry)</span>
+                <input type="text" id="contact-line-id" class="admin-input" />
+              </label>
+              <label class="field-group">
+                <span class="field-label">ลิงก์ LINE (https://line.me/...)</span>
+                <input type="url" id="contact-line-url" class="admin-input" />
+              </label>
+            </div>
+          </div>
+
+          <div class="item-box">
+            <div class="item-box-header">
+              <span class="item-box-title">📘 Facebook</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="contact-show-fb" />
+                <span>แสดงปุ่ม Facebook</span>
+              </label>
+            </div>
+            <div class="form-grid-2">
+              <label class="field-group">
+                <span class="field-label">ชื่อเพจ Facebook</span>
+                <input type="text" id="contact-fb-name" class="admin-input" />
+              </label>
+              <label class="field-group">
+                <span class="field-label">ลิงก์ Facebook</span>
+                <input type="url" id="contact-fb-url" class="admin-input" />
+              </label>
+            </div>
+          </div>
+
+          <div class="item-box">
+            <div class="item-box-header">
+              <span class="item-box-title">📸 Instagram (IG)</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="contact-show-ig" />
+                <span>แสดงปุ่ม IG</span>
+              </label>
+            </div>
+            <div class="form-grid-2">
+              <label class="field-group">
+                <span class="field-label">ชื่อ Instagram</span>
+                <input type="text" id="contact-ig-name" class="admin-input" />
+              </label>
+              <label class="field-group">
+                <span class="field-label">ลิงก์ Instagram</span>
+                <input type="url" id="contact-ig-url" class="admin-input" />
+              </label>
+            </div>
+          </div>
+
+          <div class="item-box">
+            <div class="item-box-header">
+              <span class="item-box-title">🐦 X (Twitter)</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="contact-show-x" />
+                <span>แสดงปุ่ม X</span>
+              </label>
+            </div>
+            <div class="form-grid-2">
+              <label class="field-group">
+                <span class="field-label">ชื่อแอคเคานต์ X</span>
+                <input type="text" id="contact-x-name" class="admin-input" />
+              </label>
+              <label class="field-group">
+                <span class="field-label">ลิงก์ X</span>
+                <input type="url" id="contact-x-url" class="admin-input" />
+              </label>
+            </div>
+          </div>
+
+          <div class="item-box">
+            <div class="item-box-header">
+              <span class="item-box-title">🎵 TikTok</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="contact-show-tiktok" />
+                <span>แสดงปุ่ม TikTok</span>
+              </label>
+            </div>
+            <div class="form-grid-2">
+              <label class="field-group">
+                <span class="field-label">ชื่อแอคเคานต์ TikTok</span>
+                <input type="text" id="contact-tiktok-name" class="admin-input" />
+              </label>
+              <label class="field-group">
+                <span class="field-label">ลิงก์ TikTok</span>
+                <input type="url" id="contact-tiktok-url" class="admin-input" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           TAB 7: เงื่อนไขการชำระเงิน, FAQ & สำรอง/นำเข้าข้อมูล
+           ======================================================= -->
+      <section class="tab-panel" data-panel="extras">
+        <div class="admin-card">
+          <div class="panel-top-row">
+            <h2 class="card-title">📌 เงื่อนไขการชำระเงิน</h2>
+            <button type="button" id="add-condition-btn" class="btn-soft">➕ เพิ่มเงื่อนไข</button>
+          </div>
+          <div class="form-grid-2">
+            <label class="field-group">
+              <span class="field-label">หัวข้อโซนเงื่อนไข</span>
+              <input type="text" id="text-conditions-title" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">คำอธิบายใต้หัวข้อ</span>
+              <input type="text" id="text-conditions-sub" class="admin-input" />
+            </label>
+          </div>
+          <div id="conditions-editor-list" class="editor-stack"></div>
+        </div>
+
+        <div class="admin-card">
+          <div class="panel-top-row">
+            <h2 class="card-title">❓ คำถามที่พบบ่อย (FAQ)</h2>
+            <button type="button" id="add-faq-btn" class="btn-soft">➕ เพิ่มคำถาม</button>
+          </div>
+          <div class="form-grid-2">
+            <label class="field-group">
+              <span class="field-label">หัวข้อโซน FAQ</span>
+              <input type="text" id="text-faq-title" class="admin-input" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">คำอธิบายใต้หัวข้อ</span>
+              <input type="text" id="text-faq-sub" class="admin-input" />
+            </label>
+          </div>
+          <div id="faqs-editor-list" class="editor-stack"></div>
+        </div>
+
+        <div class="admin-card">
+          <h2 class="card-title">📦 สำรองข้อมูล &amp; นำเข้าการตั้งค่า (Backup JSON)</h2>
+          <p class="helper-text">ดาวน์โหลดเก็บไว้เป็นไฟล์สำรอง หรือนำเข้าไฟล์ที่เคยสำรองไว้ได้ทันที</p>
+          <div class="backup-actions-row">
+            <button type="button" id="export-json-btn" class="btn-soft">⬇️ ดาวน์โหลดไฟล์สำรอง (.json)</button>
+            <label class="btn-outline upload-label">
+              <span>⬆️ นำเข้าไฟล์สำรอง (.json)</span>
+              <input type="file" id="import-json-input" accept="application/json,.json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="admin-card danger-card">
+          <h2 class="card-title">🔄 คืนค่าข้อมูลเริ่มต้นทั้งหมด</h2>
+          <p class="helper-text">ล้างค่าที่แก้ทั้งหมด (รวมรูปที่อัปโหลด) กลับไปใช้ค่าเริ่มต้นของร้าน</p>
+          <button type="button" id="reset-config-btn" class="btn-danger">คืนค่าเริ่มต้นทั้งหมด</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- แถบปุ่มบันทึกลอยด้านล่าง -->
+    <div class="sticky-save-bar">
+      <div class="admin-container save-bar-inner">
+        <span id="dirty-status-badge" class="dirty-badge">✓ ข้อมูลเป็นปัจจุบันแล้ว</span>
+        <button type="button" id="save-all-btn" class="btn-cherry">
+          <span>💾 บันทึกการเปลี่ยนแปลงขึ้นเว็บ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast แจ้งเตือน -->
+  <div id="admin-toast" class="admin-toast" role="status" aria-live="polite">
+    <img src="/assets/stickers/earmuff-cat.webp" alt="" class="toast-cat" width="34" height="26" />
+    <span id="admin-toast-text">บันทึกเรียบร้อย 🍒</span>
+  </div>
+
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>

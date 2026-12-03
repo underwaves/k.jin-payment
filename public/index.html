@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sweetiecherry 🍒 | รวมช่องทางการชำระเงิน (How to pay cutie)</title>
+  <meta name="description" content="รวมช่องทางการชำระเงินร้าน sweetiecherry (ร้านคุณจิน) สแกน QR PromptPay, K Plus กสิกรไทย และ TrueMoney Wallet คัดลอกเลขบัญชีง่าย พร้อมส่งสลิปได้ทันที" />
+  <meta name="theme-color" content="#D6336C" />
+
+  <!-- =========================================================
+       [จุดแก้ไขที่ 1] Open Graph / Meta Tags สำหรับแชร์ใน LINE และ Facebook
+       หากอัปโหลดเว็บขึ้นโดเมนจริงแล้ว แนะนำให้เปลี่ยน content ของ og:image และ og:url เป็น URL เต็ม (เช่น https://sweetiecherry.pages.dev/assets/banner.jpg)
+       ========================================================= -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="th_TH" />
+  <meta property="og:site_name" content="sweetiecherry" />
+  <meta property="og:url" content="https://sweetiecherry-payment.wo-nad.workers.dev/" />
+  <meta property="og:title" content="sweetiecherry 🍒 | ช่องทางการชำระเงิน (How to pay cutie)" />
+  <meta property="og:description" content="ชำระเงินร้าน sweetiecherry (คุณจิน) สแกน QR, K Plus กสิกรไทย (156-8-61837-4), TrueMoney Wallet (064-157-8955) ชื่อบัญชี Pimpisa N. อย่าลืมโน้ตสลิป: ใช้บริการร้านคุณจิน" />
+  <meta property="og:image" content="https://sweetiecherry-payment.wo-nad.workers.dev/assets/banner.jpg" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="sweetiecherry 🍒 | ช่องทางการชำระเงิน (How to pay cutie)" />
+  <meta name="twitter:description" content="รวมช่องทางชำระเงินร้าน sweetiecherry คัดลอกเลขบัญชีง่าย อย่าลืมโน้ตสลิป: ใช้บริการร้านคุณจิน" />
+  <meta name="twitter:image" content="https://sweetiecherry-payment.wo-nad.workers.dev/assets/banner.jpg" />
+
+  <!-- Favicon Emoji Cherry -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍒</text></svg>" />
+
+  <!-- Google Fonts: Mali, Itim (หัวข้อเขียนมือน่ารัก) & Prompt (เนื้อหาอ่านง่าย) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:ital,wght@0,500;0,600;0,700;1,600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ขอบหยักแบบ Scallop ด้านบนสุดของเว็บ -->
+  <div class="scallop-top" aria-hidden="true"></div>
+
+  <!-- องค์ประกอบลอยตกแต่ง (สติกเกอร์น้องแมวเบเกอรี่ + ผีน้อย/เชอร์รี่) -->
+  <div class="floating-decorations" aria-hidden="true">
+    <img src="assets/stickers/cherry-candle.webp" alt="" class="float-item float-sticker float-candle-1" loading="lazy" />
+    <img src="assets/stickers/kawaii-charms.webp" alt="" class="float-item float-sticker float-charms-1" loading="lazy" />
+    <img src="assets/stickers/cookie-tin.webp" alt="" class="float-item float-sticker float-tin-1" loading="lazy" />
+    <img src="assets/stickers/earmuff-cat.webp" alt="" class="float-item float-sticker float-cat-1" loading="lazy" />
+    <span class="float-item float-ghost-1" title="ผีน้อย">👻</span>
+    <span class="float-item float-cherry-1" title="เชอร์รี่">🍒</span>
+    <span class="float-item float-pumpkin-1" title="ฟักทอง">🎃</span>
+    <span class="float-item float-ghost-2" title="ผีน้อย">👻</span>
+  </div>
+
+  <!-- =========================================================
+       1. HEADER: ชื่อร้าน sweetiecherry + ปุ่มลัดไป LINE / Facebook
+       ========================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-logo" aria-label="sweetiecherry หน้าแรก">
+        <span class="brand-cherry-icon" aria-hidden="true">
+          <img id="header-logo-img" src="assets/stickers/bread-cat.webp" alt="" class="brand-sticker-avatar" width="38" height="34" />
+        </span>
+        <div class="brand-text-wrap">
+          <span class="brand-name" id="header-shop-name">sweetiecherry</span>
+          <span class="brand-tag" id="header-brand-tag">How to pay cutie 🍒</span>
+        </div>
+      </a>
+      <nav class="header-shortcuts" aria-label="ลิงก์ด่วนติดต่อร้าน">
+        <a href="https://line.me/R/ti/p/@sweetiecherry" id="header-line-btn" target="_blank" rel="noopener noreferrer" class="shortcut-pill pill-line">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+          <span>LINE</span>
+        </a>
+        <a href="https://facebook.com/" id="header-fb-btn" target="_blank" rel="noopener noreferrer" class="shortcut-pill pill-fb">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          <span>Facebook</span>
+        </a>
+        <a href="/admin" class="shortcut-pill pill-admin" aria-label="เข้าสู่ระบบหลังบ้าน" title="เข้าสู่ระบบหลังบ้าน">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span class="pill-admin-text">หลังบ้าน</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content container">
+    <!-- =========================================================
+         2. HERO: แบนเนอร์ตัวละคร + หัวข้อ "How to pay cutie" + ข้อความต้อนรับ
+         ========================================================= -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-card">
+        <img
+          src="assets/stickers/kawaii-charms.webp"
+          alt=""
+          aria-hidden="true"
+          class="sticker-img hero-charms-sticker"
+          width="110"
+          height="104"
+        />
+        <div class="hero-banner-frame">
+          <picture>
+            <source id="hero-banner-webp" srcset="assets/banner.webp" type="image/webp" />
+            <img
+              id="hero-banner-img"
+              src="assets/banner.jpg"
+              alt="How to pay cutie - แบนเนอร์ช่องทางการชำระเงินร้าน sweetiecherry"
+              width="1024"
+              height="1024"
+              fetchpriority="high"
+              class="hero-banner-image"
+            />
+          </picture>
+          <div id="hero-floating-badge" class="hero-floating-badge" aria-hidden="true">
+            👻 Sweet &amp; Spooky Pay 🎃
+          </div>
+        </div>
+
+        <div class="hero-text-box">
+          <div class="hero-title-badge">
+            <span class="sparkle-icon" aria-hidden="true">🍒</span>
+            <h1 id="hero-title" class="hero-title">How to pay cutie</h1>
+            <span class="sparkle-icon" aria-hidden="true">🐰</span>
+          </div>
+          <p id="hero-welcome" class="hero-subtitle">
+            ยินดีต้อนรับสู่ช่องทางชำระเงินร้าน <strong>sweetiecherry</strong> 🍒 เลือกช่องทางที่สะดวก คัดลอกเลขบัญชี แล้วอย่าลืมโน้ตสลิปก่อนโอนนะคะ~
+          </p>
+
+          <!-- ป้ายชื่อบัญชีหลัก (อ้างอิงดีไซน์ป้าย Name Account : Pimpisa N. ในภาพ) -->
+          <div class="account-owner-banner" role="region" aria-label="ชื่อบัญชีปลายทาง">
+            <div class="owner-avatar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+            <div class="owner-info">
+              <span id="hero-account-prefix" class="owner-label">Name Account :</span>
+              <strong id="hero-account-name" class="owner-name">Pimpisa N.</strong>
+            </div>
+            <span id="hero-verified-badge" class="owner-verified-pill">✓ บัญชีร้านแท้</span>
+          </div>
+
+          <!-- สติกเกอร์กล่องคุกกี้น้องแมวน่ารักประจำส่วน Hero -->
+          <div class="hero-mascot-row" aria-hidden="true">
+            <img
+              src="assets/stickers/cookie-tin-cat.webp"
+              alt=""
+              class="sticker-img hero-cookie-cat-sticker"
+              width="148"
+              height="79"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. คำเตือนเด่นๆ ในป้ายสไตล์ก้อนเมฆ
+         ========================================================= -->
+    <section id="section-warnings" class="warnings-section" aria-label="คำเตือนสำคัญก่อนโอนเงิน">
+      <div class="cloud-warnings-grid" id="warnings-container">
+        <!-- Cloud Warning 1 -->
+        <div class="cloud-badge cloud-alert-primary">
+          <div class="cloud-pin" aria-hidden="true">🎀</div>
+          <div class="cloud-icon-wrap" aria-hidden="true">❗</div>
+          <div class="cloud-content">
+            <span class="cloud-mini-tag">สำคัญมาก!</span>
+            <h2 class="cloud-title">อย่าลืมโน้ตสลิป!</h2>
+            <p class="cloud-desc">ระบุ <strong>"ใช้บริการร้านคุณจิน"</strong> ในช่องบันทึกช่วยจำทุกครั้ง</p>
+          </div>
+        </div>
+
+        <!-- Cloud Warning 2 -->
+        <div class="cloud-badge cloud-alert-secondary">
+          <div class="cloud-pin" aria-hidden="true">🍒</div>
+          <div class="cloud-icon-wrap" aria-hidden="true">🔍</div>
+          <div class="cloud-content">
+            <span class="cloud-mini-tag">เช็กก่อนโอน</span>
+            <h2 class="cloud-title">โอนก่อนตรวจสอบชื่อบัญชีทุกครั้ง</h2>
+            <p class="cloud-desc">ชื่อบัญชีปลายทางต้องเป็น <strong>Pimpisa N.</strong> เท่านั้น</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. ช่อง "บันทึกช่วยจำ" ให้ลูกค้าคัดลอกข้อความโน้ตสลิป: "ใช้บริการร้านคุณจิน"
+         (วางไว้ใกล้คำเตือนและช่องทางชำระเงินเพื่อให้ลูกค้ากดคัดลอกก่อนเข้าแอปธนาคารได้ทันที)
+         ========================================================= -->
+    <section id="section-memo" class="memo-section" aria-labelledby="memo-heading">
+      <div class="gingham-memo-card">
+        <img
+          src="assets/stickers/pretzel-cat.webp"
+          alt=""
+          aria-hidden="true"
+          class="sticker-img memo-mascot-sticker"
+          width="84"
+          height="81"
+          loading="lazy"
+        />
+        <div class="memo-header">
+          <span class="memo-tab-label" id="memo-heading">📝 บันทึกช่วยจำ (โน้ตสลิปก่อนโอน)</span>
+          <span id="memo-required-badge" class="memo-required-badge">บังคับระบุทุกยอดโอน ✨</span>
+        </div>
+        <div class="memo-inner-white">
+          <div class="memo-text-display">
+            <span id="memo-prefix" class="memo-prefix">กำกับสลิป :</span>
+            <strong id="slip-memo-text" class="memo-highlight">ใช้บริการร้านคุณจิน</strong>
+          </div>
+          <button
+            type="button"
+            id="copy-memo-btn"
+            class="btn-glossy btn-memo-copy"
+            data-copy="ใช้บริการร้านคุณจิน"
+            data-label="ข้อความโน้ตสลิป"
+          >
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </span>
+            <span id="memo-copy-btn-text">คัดลอกข้อความโน้ตสลิป</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4, 5, 6. ช่องทางการชำระเงิน (พร้อมแท็บแยกประเภท: ทั้งหมด / QR / ธนาคาร / วอลเล็ต)
+         ========================================================= -->
+    <section id="section-channels" class="channels-section" aria-labelledby="channels-heading">
+      <div class="section-header">
+        <h2 id="channels-heading" class="section-title">
+          🎀 ช่องทางการชำระเงิน 🍒
+        </h2>
+        <p id="channels-subtitle" class="section-subtitle">เลือกช่องทางที่สะดวก กดคัดลอกเลขบัญชีหรือดาวน์โหลด QR ได้เลยค่ะ</p>
+      </div>
+
+      <!-- แท็บแยกประเภท -->
+      <div class="category-tabs" role="tablist" aria-label="กรองประเภทช่องทางการชำระเงิน">
+        <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-filter="all">
+          <span>✨ ทั้งหมด</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" data-filter="qr">
+          <span>📷 QR พร้อมเพย์</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" data-filter="bank">
+          <span>🏦 ธนาคาร</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" data-filter="wallet">
+          <span>👛 วอลเล็ต</span>
+        </button>
+      </div>
+
+      <!-- การ์ดช่องทางการชำระเงิน (Render จาก payments.json + มี HTML เริ่มต้นเผื่อเปิดไฟล์ตรงๆ) -->
+      <div id="payment-cards-grid" class="payment-cards-grid">
+        <!-- การ์ด 1: สแกน QR (PromptPay) -->
+        <article class="payment-card card-qr" data-category="qr" data-channel-id="promptpay-qr">
+          <div class="card-top-bar">
+            <span class="channel-pill pill-qr">Scan</span>
+            <span class="channel-status status-online">
+              <span class="status-dot"></span> พร้อมใช้งาน
+            </span>
+          </div>
+
+          <div class="card-header-info">
+            <h3 class="channel-title">สแกน QR (PromptPay)</h3>
+            <p class="channel-sub">สแกนจ่ายได้ทุกธนาคาร</p>
+          </div>
+
+          <div class="qr-showcase-box">
+            <div class="qr-script-badge" aria-hidden="true">Scan</div>
+            <div class="qr-frame">
+              <picture>
+                <source srcset="assets/qr-code.webp" type="image/webp" />
+                <img
+                  src="assets/qr-code.png"
+                  alt="QR Code PromptPay ร้าน sweetiecherry ชื่อบัญชี Pimpisa N."
+                  width="260"
+                  height="260"
+                  loading="lazy"
+                  class="qr-image"
+                />
+              </picture>
+            </div>
+            <div class="qr-sticker-buddy" aria-hidden="true">
+              <img src="assets/stickers/earmuff-cat.webp" alt="" class="sticker-img qr-buddy-img" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="account-detail-box">
+            <div class="detail-row">
+              <span class="detail-label">ชื่อบัญชี:</span>
+              <strong class="detail-value">Pimpisa N.</strong>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">โน้ตสลิป:</span>
+              <strong class="detail-value text-cherry">ใช้บริการร้านคุณจิน</strong>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <a
+              href="assets/qr-code.png"
+              download="sweetiecherry-qr-payment.png"
+              id="download-qr-btn"
+              class="btn-glossy btn-primary-action"
+            >
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </span>
+              <span>ดาวน์โหลด QR</span>
+            </a>
+            <button
+              type="button"
+              class="btn-glossy btn-secondary-action js-copy-btn"
+              data-copy="0641578955"
+              data-label="เลขพร้อมเพย์ 064-157-8955"
+            >
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </span>
+              <span>คัดลอกเลขบัญชี</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- การ์ด 2: K Plus (กสิกรไทย) -->
+        <article class="payment-card card-bank" data-category="bank" data-channel-id="kbank">
+          <div class="card-top-bar">
+            <span class="channel-pill pill-kplus">K Plus</span>
+            <span class="channel-status status-online">
+              <span class="status-dot"></span> พร้อมใช้งาน
+            </span>
+          </div>
+
+          <div class="card-header-info">
+            <div class="channel-icon-badge badge-kbank" aria-hidden="true">🏦</div>
+            <div>
+              <h3 class="channel-title">K Plus (กสิกรไทย)</h3>
+              <p class="channel-sub">ธนาคารกสิกรไทย (KBANK)</p>
+            </div>
+          </div>
+
+          <div class="number-highlight-box">
+            <span class="number-caption">เลขที่บัญชี</span>
+            <div class="account-number-display" aria-label="เลขบัญชี 156-8-61837-4">156-8-61837-4</div>
+          </div>
+
+          <div class="account-detail-box">
+            <div class="detail-row">
+              <span class="detail-label">ชื่อบัญชี:</span>
+              <strong class="detail-value">Pimpisa N.</strong>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">โน้ตสลิป:</span>
+              <strong class="detail-value text-cherry">ใช้บริการร้านคุณจิน</strong>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button
+              type="button"
+              class="btn-glossy btn-primary-action js-copy-btn"
+              data-copy="1568618374"
+              data-label="เลขบัญชีกสิกรไทย 156-8-61837-4"
+            >
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </span>
+              <span>คัดลอกเลขบัญชี</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- การ์ด 3: Wallet (TrueMoney) -->
+        <article class="payment-card card-wallet" data-category="wallet" data-channel-id="truemoney">
+          <div class="card-top-bar">
+            <span class="channel-pill pill-wallet">WALLET</span>
+            <span class="channel-status status-online">
+              <span class="status-dot"></span> พร้อมใช้งาน
+            </span>
+          </div>
+
+          <div class="card-header-info">
+            <div class="channel-icon-badge badge-wallet" aria-hidden="true">👛</div>
+            <div>
+              <h3 class="channel-title">Wallet (TrueMoney)</h3>
+              <p class="channel-sub">ทรูมันนี่ วอลเล็ท</p>
+            </div>
+          </div>
+
+          <div class="number-highlight-box">
+            <span class="number-caption">เบอร์วอลเล็ต</span>
+            <div class="account-number-display" aria-label="เบอร์วอลเล็ต 064-157-8955">064-157-8955</div>
+          </div>
+
+          <div class="account-detail-box">
+            <div class="detail-row">
+              <span class="detail-label">ชื่อบัญชี:</span>
+              <strong class="detail-value">Pimpisa N.</strong>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">โน้ตสลิป:</span>
+              <strong class="detail-value text-cherry">ใช้บริการร้านคุณจิน</strong>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button
+              type="button"
+              class="btn-glossy btn-primary-action js-copy-btn"
+              data-copy="0641578955"
+              data-label="เบอร์วอลเล็ต 064-157-8955"
+            >
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </span>
+              <span>คัดลอกเลขบัญชี</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. ขั้นตอนการชำระเงิน (4 ขั้น)
+         เลือกช่องทาง → โอนเงินพร้อมโน้ตสลิป → ส่งสลิป → รอยืนยัน
+         ========================================================= -->
+    <section id="section-steps" class="steps-section" aria-labelledby="steps-heading">
+      <div class="section-header">
+        <h2 id="steps-heading" class="section-title">
+          🎃 ขั้นตอนการชำระเงิน 4 ขั้นตอน 👻
+        </h2>
+        <p id="steps-subtitle" class="section-subtitle">ทำตามขั้นตอนนี้เพื่อให้แอดมินตรวจสอบยอดได้ไวที่สุดนะคะ</p>
+      </div>
+
+      <div id="steps-grid" class="steps-grid">
+        <div class="step-card">
+          <div class="step-num-badge">1</div>
+          <div class="step-sticker-wrap" aria-hidden="true">
+            <img src="assets/stickers/cookie-tin-cat.webp" alt="" class="step-sticker-img" loading="lazy" />
+          </div>
+          <h3 class="step-title">เลือกช่องทาง</h3>
+          <p class="step-desc">เลือกสแกน QR, โอนผ่าน K Plus หรือ TrueMoney Wallet</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num-badge">2</div>
+          <div class="step-sticker-wrap" aria-hidden="true">
+            <img src="assets/stickers/cocoa-cat.webp" alt="" class="step-sticker-img" loading="lazy" />
+          </div>
+          <h3 class="step-title">โอนเงินพร้อมโน้ตสลิป</h3>
+          <p class="step-desc">เช็กชื่อ Pimpisa N. และใส่บันทึกช่วยจำ "ใช้บริการร้านคุณจิน"</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num-badge">3</div>
+          <div class="step-sticker-wrap" aria-hidden="true">
+            <img src="assets/stickers/earmuff-cat.webp" alt="" class="step-sticker-img" loading="lazy" />
+          </div>
+          <h3 class="step-title">ส่งสลิป</h3>
+          <p class="step-desc">ส่งภาพสลิปที่มี QR Code ชัดเจนพร้อมแจ้งชื่อ/ออเดอร์ในแชท</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num-badge">4</div>
+          <div class="step-sticker-wrap" aria-hidden="true">
+            <img src="assets/stickers/cat-house.webp" alt="" class="step-sticker-img" loading="lazy" />
+          </div>
+          <h3 class="step-title">รอยืนยัน</h3>
+          <p class="step-desc">รอแอดมินตรวจสอบยอดและยืนยันออเดอร์สักครู่นะคะ</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. ส่วนส่งสลิป: ปุ่มไป LINE [@ไอดี] พร้อมข้อความสำเร็จรูป (ชื่อ/ออเดอร์/ยอดเงิน) ที่คัดลอกได้
+         ========================================================= -->
+    <section id="section-receipt" class="send-slip-section" aria-labelledby="send-slip-heading">
+      <div class="slip-card">
+        <div class="slip-stickers-top" aria-hidden="true">
+          <img src="assets/stickers/cocoa-cat.webp" alt="" class="sticker-img slip-sticker-left" width="88" height="80" loading="lazy" />
+          <img src="assets/stickers/cherry-candle.webp" alt="" class="sticker-img slip-sticker-right" width="42" height="108" loading="lazy" />
+        </div>
+        <div class="section-header">
+          <h2 id="send-slip-heading" class="section-title">
+            💌 แจ้งโอนเงิน &amp; ส่งสลิป
+          </h2>
+          <p id="receipt-section-subtitle" class="section-subtitle">กรอกข้อมูลด้านล่างเพื่อสร้างใบเสร็จร้าน sweetiecherry แล้วกดส่งสลิปทาง LINE ได้เลยค่ะ</p>
+        </div>
+
+        <div class="slip-builder-grid">
+          <!-- ฟอร์มกรอกข้อมูลเพื่อสร้างข้อความแจ้งโอนอัตโนมัติ -->
+          <div class="slip-form-group">
+            <label class="form-field">
+              <span class="field-label">👤 ชื่อลูกค้า / ชื่อแอคเคานต์</span>
+              <input type="text" id="input-customer-name" class="cute-input" placeholder="เช่น คุณเชอร์รี่ (@cherry_cute)" />
+            </label>
+            <label class="form-field">
+              <span class="field-label">🛍️ รายการออเดอร์ / บริการ</span>
+              <input type="text" id="input-order-detail" class="cute-input" placeholder="เช่น คอมมิชชันรูปโปรไฟล์ / ออเดอร์ #01" />
+            </label>
+            <div class="form-row-2col">
+              <label class="form-field">
+                <span class="field-label">💰 ยอดโอน (บาท)</span>
+                <input type="text" id="input-amount" class="cute-input" inputmode="decimal" placeholder="เช่น 350" />
+              </label>
+              <label class="form-field">
+                <span class="field-label">🏦 ช่องทางที่โอน</span>
+                <select id="input-channel" class="cute-input">
+                  <option value="สแกน QR (PromptPay)">สแกน QR (PromptPay)</option>
+                  <option value="K Plus (กสิกรไทย)" selected>K Plus (กสิกรไทย)</option>
+                  <option value="Wallet (TrueMoney)">Wallet (TrueMoney)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- ใบเสร็จเอกลักษณ์ประจำร้าน sweetiecherry (อัปเดตสดตามข้อมูลที่กรอก) -->
+          <div class="slip-template-preview-box receipt-showcase-wrap">
+            <div class="preview-header">
+              <span id="receipt-preview-title" class="preview-title">🧾 ใบเสร็จร้าน sweetiecherry</span>
+              <span id="receipt-preview-hint" class="preview-hint">อัปเดตอัตโนมัติ • บันทึกเป็นรูปได้</span>
+            </div>
+
+            <!-- ตัวกระดาษใบเสร็จซิกเนเจอร์ -->
+            <div id="sweetie-receipt" class="cherry-receipt" aria-label="ใบเสร็จแจ้งชำระเงินร้าน sweetiecherry">
+              <!-- แถบผ้าลายตาราง gingham ด้านบนใบเสร็จ -->
+              <div class="receipt-gingham-strip" aria-hidden="true"></div>
+
+              <!-- หัวใบเสร็จ: สติกเกอร์ + โลโก้ + ซับไตเติลเฉพาะร้าน -->
+              <div class="receipt-header">
+                <img
+                  id="receipt-mascot-img"
+                  src="assets/stickers/cookie-tin-cat.webp"
+                  alt=""
+                  aria-hidden="true"
+                  class="receipt-mascot"
+                  width="96"
+                  height="52"
+                />
+                <div class="receipt-brand-row">
+                  <span aria-hidden="true">🍒</span>
+                  <strong id="receipt-shop-name" class="receipt-brand-name">sweetiecherry</strong>
+                  <span aria-hidden="true">🎀</span>
+                </div>
+                <p id="receipt-brand-sub" class="receipt-brand-sub">SWEET &amp; SPOOKY PATISSERIE • K.JIN SHOP</p>
+                <div class="receipt-meta-row">
+                  <span id="receipt-no" class="receipt-meta-pill">NO. #SC-202611-001</span>
+                  <span id="receipt-datetime" class="receipt-meta-time">วันนี้</span>
+                </div>
+              </div>
+
+              <div class="receipt-divider" aria-hidden="true">
+                <span class="divider-charm">♡ 🍒 ♡</span>
+              </div>
+
+              <!-- รายละเอียดการโอน -->
+              <dl class="receipt-rows">
+                <div class="receipt-row">
+                  <dt>ลูกค้า / Customer</dt>
+                  <dd id="receipt-customer" class="is-placeholder">คุณลูกค้าคนน่ารัก</dd>
+                </div>
+                <div class="receipt-row">
+                  <dt>รายการ / Order</dt>
+                  <dd id="receipt-order" class="is-placeholder">รายการที่สั่ง / บริการ</dd>
+                </div>
+                <div class="receipt-row">
+                  <dt>ช่องทาง / Paid via</dt>
+                  <dd id="receipt-channel">K Plus (กสิกรไทย)</dd>
+                </div>
+                <div class="receipt-row">
+                  <dt>บัญชีร้าน / Pay to</dt>
+                  <dd id="receipt-account-name">Pimpisa N.</dd>
+                </div>
+              </dl>
+
+              <!-- แถบโน้ตสลิปสไตล์ตั๋วเบเกอรี่ -->
+              <div class="receipt-memo-ticket">
+                <span class="ticket-label">SLIP MEMO • กำกับสลิป</span>
+                <strong id="receipt-memo-value" class="ticket-value">★ ใช้บริการร้านคุณจิน ★</strong>
+              </div>
+
+              <div class="receipt-divider-dots" aria-hidden="true"></div>
+
+              <!-- ยอดรวมเด่น + ตราปั๊มเชอร์รี่เอกลักษณ์ร้าน -->
+              <div class="receipt-total-block">
+                <div class="receipt-total-text">
+                  <span class="total-label">TOTAL • ยอดชำระ</span>
+                  <strong id="receipt-amount" class="total-amount">฿ 0.00</strong>
+                </div>
+                <div class="cherry-rubber-stamp" aria-hidden="true">
+                  <span id="receipt-stamp-top" class="stamp-top">🍒 SWEETIE 🍒</span>
+                  <strong id="receipt-stamp-mid" class="stamp-mid">CUTIE PAY</strong>
+                  <span id="receipt-stamp-bot" class="stamp-bot">★ VERIFIED ★</span>
+                </div>
+              </div>
+
+              <!-- บาร์โค้ด + คำขอบคุณสไตล์ใบเสร็จคาเฟ่ -->
+              <div class="receipt-footer">
+                <div class="receipt-barcode" aria-hidden="true"></div>
+                <p id="receipt-thankyou" class="receipt-thankyou">THANK YOU CUTIE ♡ ขอบคุณที่อุดหนุนร้านคุณจินนะคะ 👻🧁</p>
+              </div>
+            </div>
+
+            <!-- เก็บข้อความสำหรับคัดลอกไว้ใช้งานร่วมกับปุ่มคัดลอก -->
+            <textarea id="slip-message-textarea" hidden readonly>🍒 แจ้งชำระเงินร้าน sweetiecherry
+• ชื่อลูกค้า: [ระบุชื่อของคุณ]
+• รายการ/ออเดอร์: [ระบุรายการที่สั่ง]
+• ยอดโอน: [ระบุยอดเงิน] บาท
+• ช่องทางที่โอน: K Plus (กสิกรไทย)
+• โน้ตสลิป: ใช้บริการร้านคุณจิน
+(แนบรูปสลิปด้านล่างนี้ได้เลยค่ะ 👇)</textarea>
+
+            <div class="slip-action-buttons">
+              <div class="receipt-btn-pair">
+                <button
+                  type="button"
+                  id="download-receipt-btn"
+                  class="btn-glossy btn-primary-action"
+                >
+                  <span class="btn-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  </span>
+                  <span>บันทึกรูปใบเสร็จ</span>
+                </button>
+                <button
+                  type="button"
+                  id="copy-slip-template-btn"
+                  class="btn-glossy btn-secondary-action"
+                >
+                  <span class="btn-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </span>
+                  <span>คัดลอกข้อความ</span>
+                </button>
+              </div>
+
+              <!-- [จุดแก้ไขที่ 2] ลิงก์ไป LINE ของร้าน (ดึงค่าจาก payments.json อัตโนมัติ หรือแก้ href ตรงนี้ได้) -->
+              <a
+                href="https://line.me/R/ti/p/@sweetiecherry"
+                id="send-line-slip-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-glossy btn-line-cta"
+              >
+                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+                <span>ส่งสลิปทาง LINE (<strong id="line-id-label">@sweetiecherry</strong>)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         10. เงื่อนไขการชำระเงิน
+         ========================================================= -->
+    <section id="section-conditions" class="conditions-section" aria-labelledby="conditions-heading">
+      <div class="conditions-card">
+        <img src="assets/stickers/cookie-tin.webp" alt="" aria-hidden="true" class="sticker-img conditions-sticker-top" width="84" height="58" loading="lazy" />
+        <div class="section-header">
+          <h2 id="conditions-heading" class="section-title">
+            📌 เงื่อนไขการชำระเงิน
+          </h2>
+          <p id="conditions-subtitle" class="section-subtitle">ข้อตกลงและเวลาทำการของร้าน sweetiecherry</p>
+        </div>
+
+        <ul id="conditions-list" class="conditions-list">
+          <li class="condition-item">
+            <span class="condition-icon" aria-hidden="true">🚫</span>
+            <div>
+              <strong>นโยบายการคืนเงิน:</strong>
+              <span>เมื่อชำระเงินและยืนยันออเดอร์แล้ว ขอสงวนสิทธิ์ไม่รับยกเลิกหรือคืนเงินทุกกรณี (ยกเว้นกรณีร้านไม่สามารถให้บริการได้)</span>
+            </div>
+          </li>
+          <li class="condition-item">
+            <span class="condition-icon" aria-hidden="true">⏰</span>
+            <div>
+              <strong>ระยะเวลาตรวจสอบและยืนยันยอด:</strong>
+              <span>แอดมินตรวจสอบสลิปและยืนยันยอดภายใน 5–15 นาที (ช่วงคิวหนาแน่นอาจใช้เวลาไม่เกิน 30 นาที)</span>
+            </div>
+          </li>
+          <li class="condition-item">
+            <span class="condition-icon" aria-hidden="true">🌸</span>
+            <div>
+              <strong>เวลาทำการของร้าน:</strong>
+              <span>เปิดให้บริการทุกวัน เวลา 10:00 – 23:00 น. (โอนนอกเวลาทำการ แอดมินจะรีบยืนยันให้ทันทีในวันถัดไปค่ะ)</span>
+            </div>
+          </li>
+          <li class="condition-item">
+            <span class="condition-icon" aria-hidden="true">📌</span>
+            <div>
+              <strong>ข้อกำหนดเรื่องสลิปโอนเงิน:</strong>
+              <span>กรุณาส่งสลิปที่มี QR Code ตรวจสอบได้ชัดเจน และห้ามตัดต่อหรือปกปิดข้อมูลสำคัญบนสลิป</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         11. FAQ สั้นๆ (ขยาย/ยุบได้)
+         ========================================================= -->
+    <section id="section-faq" class="faq-section" aria-labelledby="faq-heading">
+      <div class="section-header faq-header-with-sticker">
+        <img src="assets/stickers/bread-cat.webp" alt="" aria-hidden="true" class="sticker-img faq-mascot-sticker" width="76" height="69" loading="lazy" />
+        <h2 id="faq-heading" class="section-title">
+          🐰 คำถามที่พบบ่อย (FAQ) 💭
+        </h2>
+        <p id="faq-subtitle" class="section-subtitle">กดที่หัวข้อคำถามเพื่อเปิดอ่านคำตอบได้เลยค่ะ</p>
+      </div>
+
+      <div id="faq-list" class="faq-list">
+        <details class="faq-item" open>
+          <summary class="faq-question">
+            <span>ทำไมต้องใส่บันทึกช่วยจำ "ใช้บริการร้านคุณจิน" ในสลิป?</span>
+            <span class="faq-toggle-icon" aria-hidden="true">🍒</span>
+          </summary>
+          <div class="faq-answer">
+            เพื่อป้องกันมิจฉาชีพแอบอ้างนำสลิปไปใช้ซ้ำ และช่วยให้แอดมินตรวจสอบยืนยันยอดของลูกค้าได้รวดเร็วและถูกต้องค่ะ 🍒
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span>ถ้าลืมใส่โน้ตสลิป (บันทึกช่วยจำ) ต้องทำอย่างไร?</span>
+            <span class="faq-toggle-icon" aria-hidden="true">🍒</span>
+          </summary>
+          <div class="faq-answer">
+            หากโอนเงินแล้วลืมใส่บันทึกช่วยจำ ให้ทักแจ้งแอดมินทาง LINE หรือ Facebook ทันที พร้อมส่งหลักฐานหน้าประวัติการโอนเพิ่มเติมค่ะ
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span>สแกน QR Code จากมือถือเครื่องเดียวทำอย่างไร?</span>
+            <span class="faq-toggle-icon" aria-hidden="true">🍒</span>
+          </summary>
+          <div class="faq-answer">
+            กดปุ่ม "ดาวน์โหลด QR" ในการ์ดด้านบนเพื่อบันทึกรูปลงเครื่อง แล้วเปิดแอปธนาคาร เลือกเมนู "สแกน" → "เลือกรูปภาพจากอัลบั้ม" ได้เลยค่ะ ✨
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span>โอนเข้า TrueMoney Wallet มีค่าธรรมเนียมเพิ่มเติมไหม?</span>
+            <span class="faq-toggle-icon" aria-hidden="true">🍒</span>
+          </summary>
+          <div class="faq-answer">
+            ลูกค้าสามารถโอนตามยอดที่แจ้งได้เลยค่ะ หากมีเงื่อนไขพิเศษแอดมินจะแจ้งให้ทราบก่อนสรุปยอดนะคะ
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       12. FOOTER: ช่องทางติดต่อ + © sweetiecherry
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="footer-cloud-border" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <!-- แถวสติกเกอร์น้องแมวเบเกอรี่น่ารักบนขอบก้อนเมฆ -->
+      <div class="footer-sticker-village" aria-hidden="true">
+        <img src="assets/stickers/cat-house.webp" alt="" class="sticker-img footer-village-item" loading="lazy" />
+        <img src="assets/stickers/pretzel-cat.webp" alt="" class="sticker-img footer-village-item" loading="lazy" />
+        <img src="assets/stickers/cookie-tin-cat.webp" alt="" class="sticker-img footer-village-item footer-village-wide" loading="lazy" />
+      </div>
+
+      <div class="footer-brand">
+        <span id="footer-logo-text" class="footer-logo-text">🍒 sweetiecherry 🎀</span>
+        <p id="footer-tagline" class="footer-tagline">Thank you for your support ~ ขอบคุณที่อุดหนุนร้านคุณจินนะคะ</p>
+      </div>
+
+      <!-- [จุดแก้ไขที่ 3] ลิงก์ช่องทางติดต่อโซเชียลมีเดีย (แก้ในหลังบ้าน /admin ได้เลย) -->
+      <div class="footer-socials" aria-label="ช่องทางติดต่อร้าน sweetiecherry">
+        <a href="https://line.me/R/ti/p/@sweetiecherry" id="footer-line-link" target="_blank" rel="noopener noreferrer" class="social-chip">
+          <span>💬 LINE:</span> <strong id="footer-line-id">@sweetiecherry</strong>
+        </a>
+        <a href="https://facebook.com/" id="footer-fb-link" target="_blank" rel="noopener noreferrer" class="social-chip">
+          <span>📘 Facebook:</span> <strong id="footer-fb-name">sweetiecherry</strong>
+        </a>
+        <a href="https://instagram.com/" id="footer-ig-link" target="_blank" rel="noopener noreferrer" class="social-chip">
+          <span>📸 IG:</span> <strong id="footer-ig-name">sweetiecherry</strong>
+        </a>
+        <a href="https://x.com/" id="footer-x-link" target="_blank" rel="noopener noreferrer" class="social-chip">
+          <span>🐦 X:</span> <strong id="footer-x-name">@sweetiecherry</strong>
+        </a>
+        <a href="https://tiktok.com/" id="footer-tiktok-link" target="_blank" rel="noopener noreferrer" class="social-chip" hidden>
+          <span>🎵 TikTok:</span> <strong id="footer-tiktok-name">@sweetiecherry</strong>
+        </a>
+      </div>
+
+      <div class="footer-bottom-row">
+        <p id="footer-copyright" class="footer-copyright">
+          © <span id="current-year">2026</span> <strong>sweetiecherry</strong> (Pimpisa N.) All rights reserved. 👻🎃🧁
+        </p>
+        <a href="/admin" class="footer-admin-btn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>เข้าสู่ระบบหลังบ้าน</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast แจ้งเตือนเมื่อคัดลอกสำเร็จ -->
+  <div id="toast-notification" class="toast-notification" role="status" aria-live="polite" aria-atomic="true">
+    <img src="assets/stickers/earmuff-cat.webp" alt="" aria-hidden="true" class="toast-sticker-icon" width="38" height="29" />
+    <div class="toast-text-group">
+      <strong id="toast-title" class="toast-title">คัดลอกแล้ว 🍒</strong>
+      <span id="toast-detail" class="toast-detail">พร้อมนำไปวางในแอปธนาคารได้เลย</span>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

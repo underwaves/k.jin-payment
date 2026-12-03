@@ -1,0 +1,2462 @@
+/* ==========================================================================
+   sweetiecherry 🍒 - Payment Hub Stylesheet
+   ธีม: หวานน่ารัก ชมพู-แดงเชอร์รี่ ลายผ้าตาราง (Gingham) ผสมกลิ่นอาย Cute/Spooky
+   Mobile-First Design + Glossy Buttons + Cloud Badges + Reduced-Motion Ready
+   ========================================================================== */
+
+:root {
+  /* โทนสีหลักตามรีเควสต์และภาพอ้างอิง */
+  --cherry-primary: #D6336C;
+  --cherry-deep: #C8274F;
+  --cherry-dark: #9B1B43;
+  --pink-pastel: #FFD6E5;
+  --pink-mid: #FFB8D0;
+  --pink-soft: #FFEAF2;
+  --bg-blush: #FFF5FA;
+  --bg-lavender-tint: #FCF2FA;
+  --text-main: #7A2E45;
+  --text-muted: #9E566C;
+  --white: #FFFFFF;
+
+  /* สีแบรนด์ช่องทางต่างๆ */
+  --line-green: #06C755;
+  --line-green-dark: #05A546;
+  --fb-blue: #1877F2;
+  --kbank-green: #138F2D;
+  --wallet-orange: #FF6B00;
+
+  /* ฟอนต์ */
+  --font-display: 'Mali', 'Itim', cursive, sans-serif;
+  --font-accent: 'Itim', 'Mali', cursive, sans-serif;
+  --font-body: 'Prompt', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* ขอบมน เงา และระยะห่าง */
+  --radius-xl: 30px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 10px 28px rgba(214, 51, 108, 0.13);
+  --shadow-card: 0 12px 32px rgba(200, 39, 79, 0.12), 0 2px 8px rgba(214, 51, 108, 0.08);
+  --shadow-btn: 0 6px 16px rgba(200, 39, 79, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+  --border-white-thick: 4px solid #FFFFFF;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: rgba(214, 51, 108, 0.15);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* พื้นหลังขาวอมชมพู/ม่วงอ่อน ผสมลายตาราง gingham ชมพูจางๆ */
+  background-color: var(--bg-blush);
+  background-image:
+    linear-gradient(90deg, rgba(255, 184, 208, 0.18) 50%, transparent 50%),
+    linear-gradient(rgba(255, 184, 208, 0.18) 50%, transparent 50%),
+    radial-gradient(circle at 15% 15%, rgba(255, 214, 229, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 85% 30%, rgba(244, 215, 255, 0.45) 0%, transparent 45%);
+  background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ==========================================================================
+   ขอบหยักแบบ Scallop ด้านบนสุด (อ้างอิงขอบด้านบนของภาพแนบ)
+   ========================================================================== */
+.scallop-top {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  background: linear-gradient(180deg, var(--cherry-deep) 0%, var(--cherry-primary) 100%);
+  z-index: 30;
+}
+
+.scallop-top::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  height: 18px;
+  background-image:
+    radial-gradient(circle at 16px 0, var(--cherry-primary) 13px, #FFFFFF 13.5px, #FFFFFF 16px, transparent 16.5px);
+  background-size: 32px 18px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 3px 4px rgba(200, 39, 79, 0.15));
+}
+
+/* ==========================================================================
+   องค์ประกอบลอยตกแต่ง (ผี, กระต่าย, เชอร์รี่, ฟักทอง, โบว์, กุหลาบ, คัพเค้ก)
+   ========================================================================== */
+.floating-decorations {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.float-item {
+  position: absolute;
+  font-size: 1.55rem;
+  opacity: 0.42;
+  filter: drop-shadow(0 4px 8px rgba(214, 51, 108, 0.18));
+  animation: gentleFloat 6.5s ease-in-out infinite;
+  user-select: none;
+}
+
+.float-ghost-1 { top: 11%; left: 3%; animation-delay: 0s; font-size: 1.8rem; }
+.float-bunny-1 { top: 24%; right: 3%; animation-delay: 1.2s; font-size: 1.75rem; }
+.float-cherry-1 { top: 44%; left: 2%; animation-delay: 2.1s; font-size: 1.65rem; }
+.float-pumpkin-1 { top: 58%; right: 2.5%; animation-delay: 0.8s; font-size: 1.65rem; }
+.float-ribbon-1 { top: 73%; left: 3%; animation-delay: 3s; font-size: 1.6rem; }
+.float-rose-1 { top: 14%; right: 10%; animation-delay: 1.8s; font-size: 1.5rem; opacity: 0.35; }
+.float-cupcake-1 { top: 84%; right: 4%; animation-delay: 2.5s; font-size: 1.7rem; }
+.float-ghost-2 { top: 91%; left: 8%; animation-delay: 1.5s; font-size: 1.5rem; }
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-13px) rotate(5deg);
+  }
+}
+
+/* ==========================================================================
+   1. HEADER
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  margin-top: 12px;
+  padding: 8px 0;
+  background: rgba(255, 245, 250, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 16px rgba(214, 51, 108, 0.08);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-cherry-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #FFE4EE, #FFB8D0);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 4px 10px rgba(214, 51, 108, 0.2);
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cherry-deep);
+  letter-spacing: 0.2px;
+}
+
+.brand-tag {
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.header-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shortcut-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.83rem;
+  font-weight: 700;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.shortcut-pill:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.02);
+}
+
+.shortcut-pill:active {
+  transform: translateY(2px);
+}
+
+/* ปุ่ม Header สไตล์สติกเกอร์พาสเทลเส้นวาดมือ เข้าธีมโบว์ฟ้า-เชอร์รี่-เบเกอรี่ */
+.pill-line {
+  background: linear-gradient(180deg, #F0FFF5 0%, #D3F9E0 100%);
+  color: #137A3D;
+  border: 2px solid #2A854E;
+  box-shadow: 0 3px 0 #2A854E, 0 6px 12px rgba(42, 133, 78, 0.14);
+}
+
+.pill-line:hover {
+  box-shadow: 0 4.5px 0 #2A854E, 0 8px 16px rgba(42, 133, 78, 0.2);
+}
+
+.pill-line:active {
+  box-shadow: 0 1px 0 #2A854E;
+}
+
+.pill-fb {
+  background: linear-gradient(180deg, #F2F8FF 0%, #D6E9FF 100%);
+  color: #1F59AD;
+  border: 2px solid #3C73C4;
+  box-shadow: 0 3px 0 #3C73C4, 0 6px 12px rgba(60, 115, 196, 0.15);
+}
+
+.pill-fb:hover {
+  box-shadow: 0 4.5px 0 #3C73C4, 0 8px 16px rgba(60, 115, 196, 0.22);
+}
+
+.pill-fb:active {
+  box-shadow: 0 1px 0 #3C73C4;
+}
+
+.pill-admin {
+  background: linear-gradient(180deg, #FFFDFB 0%, #FFE7F0 100%);
+  color: #8B344D;
+  border: 2px solid #8B344D;
+  box-shadow: 0 3px 0 #8B344D, 0 6px 12px rgba(139, 52, 77, 0.14);
+}
+
+.pill-admin:hover {
+  box-shadow: 0 4.5px 0 #8B344D, 0 8px 16px rgba(139, 52, 77, 0.2);
+}
+
+.pill-admin:active {
+  box-shadow: 0 1px 0 #8B344D;
+}
+
+@media (max-width: 480px) {
+  .pill-admin {
+    padding: 7px 10px;
+  }
+  .pill-admin-text {
+    display: none;
+  }
+}
+
+.icon-svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Main Spacing & Section Headers
+   ========================================================================== */
+.main-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 18px;
+  padding-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--cherry-deep);
+  text-shadow: 0 2px 0 #FFFFFF, 0 4px 12px rgba(214, 51, 108, 0.14);
+}
+
+.section-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   2. HERO SECTION (ลาย gingham + แบนเนอร์ตัวละคร + ป้ายชื่อบัญชี)
+   ========================================================================== */
+.hero-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  border: var(--border-white-thick);
+  padding: 18px 16px 22px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  /* ลายผ้าตาราง gingham สีชมพูหวาน */
+  background-color: #FFF0F6;
+  background-image:
+    linear-gradient(90deg, rgba(214, 51, 108, 0.11) 50%, transparent 50%),
+    linear-gradient(rgba(214, 51, 108, 0.11) 50%, transparent 50%);
+  background-size: 28px 28px;
+}
+
+.hero-ribbon-decor {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  font-size: 1.8rem;
+  transform: rotate(14deg);
+  filter: drop-shadow(0 3px 6px rgba(200, 39, 79, 0.25));
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hero-banner-frame {
+  position: relative;
+  max-width: 440px;
+  margin: 0 auto 16px;
+  border-radius: 26px;
+  border: 5px solid #FFFFFF;
+  box-shadow: 0 12px 26px rgba(200, 39, 79, 0.22);
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.hero-banner-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.hero-floating-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--cherry-deep);
+  font-family: var(--font-accent);
+  font-size: 0.78rem;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--pink-mid);
+  box-shadow: 0 4px 10px rgba(200, 39, 79, 0.18);
+}
+
+.hero-text-box {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: var(--radius-lg);
+  border: 3px solid #FFFFFF;
+  padding: 18px 16px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(214, 51, 108, 0.1);
+}
+
+.hero-title-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  background: linear-gradient(135deg, var(--cherry-deep) 0%, #EC4B84 55%, var(--cherry-primary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(255, 214, 229, 0.9));
+}
+
+.sparkle-icon {
+  font-size: 1.45rem;
+}
+
+.hero-subtitle {
+  margin: 0 auto 16px;
+  max-width: 560px;
+  font-size: 0.93rem;
+  color: var(--text-main);
+}
+
+/* ป้ายชื่อบัญชีหลักสไตล์สติกเกอร์เส้นวาดมือ เข้าธีมร้าน (Name Account : Pimpisa N.) */
+.account-owner-banner {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #FF7CA8 0%, var(--cherry-primary) 100%);
+  color: #FFFFFF;
+  border: 2.5px solid #8B344D;
+  box-shadow:
+    0 4px 0 #8B344D,
+    0 10px 20px rgba(139, 52, 77, 0.18),
+    inset 0 2.5px 0 rgba(255, 245, 250, 0.45);
+}
+
+.account-owner-banner::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: var(--radius-pill);
+  border: 1.5px dashed rgba(255, 255, 255, 0.48);
+  pointer-events: none;
+}
+
+.owner-avatar-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--cherry-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.owner-info {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+.owner-label {
+  opacity: 0.92;
+  font-weight: 500;
+}
+
+.owner-name {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  letter-spacing: 0.3px;
+}
+
+.owner-verified-pill {
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   3. คำเตือนเด่นๆ ในป้ายสไตล์ก้อนเมฆ (Cloud Warnings)
+   ========================================================================== */
+.cloud-warnings-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.cloud-badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: #FFFFFF;
+  border-radius: 38px 34px 36px 32px / 30px 34px 30px 34px;
+  border: 4px solid var(--pink-pastel);
+  box-shadow:
+    0 0 0 4px #FFFFFF,
+    0 12px 24px rgba(214, 51, 108, 0.14);
+  transition: transform 0.25s ease;
+}
+
+.cloud-badge::before,
+.cloud-badge::after {
+  content: "";
+  position: absolute;
+  background: #FFFFFF;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.cloud-badge::before {
+  width: 56px;
+  height: 56px;
+  top: -16px;
+  left: 24px;
+  box-shadow: 38px -6px 0 6px #FFFFFF, 82px 2px 0 0px #FFFFFF;
+}
+
+.cloud-badge:hover {
+  transform: translateY(-2px);
+}
+
+.cloud-alert-primary {
+  border-color: #FF8FB5;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF3F8 100%);
+}
+
+.cloud-alert-secondary {
+  border-color: var(--pink-mid);
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF7FB 100%);
+}
+
+.cloud-pin {
+  position: absolute;
+  top: -12px;
+  right: 16px;
+  font-size: 1.35rem;
+  transform: rotate(12deg);
+}
+
+.cloud-icon-wrap {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #FFF8FB, #FFE0EC);
+  color: var(--cherry-deep);
+  border: 3px solid #FFA3C3;
+  box-shadow: 0 3px 0 #F4B4CB, 0 6px 14px rgba(214, 51, 108, 0.14);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.cloud-mini-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--cherry-primary);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 4px;
+}
+
+.cloud-title {
+  margin: 0 0 3px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--cherry-deep);
+}
+
+.cloud-desc {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   7. ช่อง "บันทึกช่วยจำ" (อ้างอิงกล่องลายตารางด้านล่างในภาพแนบ)
+   ========================================================================== */
+.gingham-memo-card {
+  position: relative;
+  padding: 16px;
+  border-radius: var(--radius-xl);
+  border: var(--border-white-thick);
+  box-shadow: var(--shadow-card);
+  background-color: #FFEBF2;
+  background-image:
+    linear-gradient(90deg, rgba(255, 184, 208, 0.48) 50%, transparent 50%),
+    linear-gradient(rgba(255, 184, 208, 0.48) 50%, transparent 50%);
+  background-size: 22px 22px;
+}
+
+.memo-cupcake-decor {
+  position: absolute;
+  top: -14px;
+  left: 16px;
+  font-size: 1.4rem;
+  filter: drop-shadow(0 3px 5px rgba(214, 51, 108, 0.2));
+}
+
+.memo-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-left: 38px;
+}
+
+.memo-tab-label {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--cherry-deep);
+  background: rgba(255, 255, 255, 0.92);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.memo-required-badge {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--cherry-deep);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  border: 2px solid #FFFFFF;
+}
+
+.memo-inner-white {
+  background: #FFFFFF;
+  border-radius: 22px;
+  border: 2.5px dashed var(--pink-mid);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.memo-text-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 1.05rem;
+}
+
+.memo-prefix {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.memo-highlight {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  color: var(--cherry-deep);
+  background: #FFF0F6;
+  padding: 4px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--pink-pastel);
+}
+
+/* ==========================================================================
+   Sweetiecherry Hand-Drawn Biscuit & Sticker Buttons (เข้าธีมสติกเกอร์น้องแมวเบเกอรี่)
+   เส้นตัดสีน้ำตาลโกโก้-เบอร์รี (#8B344D) แบบเดียวกับลายเส้นสติกเกอร์ + ขอบเย็บครีม + เงากดยุบ 3D
+   ========================================================================== */
+.btn-glossy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 22px;
+  border-radius: 22px;
+  border: 2.5px solid #8B344D;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #FFFFFF;
+  cursor: pointer;
+  overflow: visible;
+  background: linear-gradient(180deg, #FF83AE 0%, var(--cherry-primary) 100%);
+  box-shadow:
+    0 4px 0 #8B344D,
+    0 9px 18px rgba(139, 52, 77, 0.18),
+    inset 0 2.5px 0 rgba(255, 245, 250, 0.55);
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, filter 0.15s ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* จุดวิ้งครีมเล็กๆ สไตล์ลายเส้นการ์ตูนญี่ปุ่น */
+.btn-glossy::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 14px;
+  width: 14px;
+  height: 4.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+  transform: rotate(-10deg);
+  pointer-events: none;
+}
+
+/* ขอบเส้นประลายผ้าเย็บด้านในปุ่ม */
+.btn-glossy::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 17px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.52);
+  pointer-events: none;
+}
+
+.btn-glossy:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 #8B344D,
+    0 12px 22px rgba(139, 52, 77, 0.24),
+    inset 0 2.5px 0 rgba(255, 245, 250, 0.65);
+  filter: brightness(1.03);
+}
+
+.btn-glossy:active {
+  transform: translateY(3.5px);
+  box-shadow:
+    0 1px 0 #8B344D,
+    0 3px 8px rgba(139, 52, 77, 0.18);
+}
+
+.btn-glossy:focus-visible {
+  outline: 3px solid var(--cherry-deep);
+  outline-offset: 4px;
+}
+
+/* วงกลมรองไอคอนด้านในปุ่ม */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  flex-shrink: 0;
+}
+
+.btn-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ปุ่มรองสไตล์บิสกิตครีมเนย (เข้ากับสติกเกอร์ "かわいい" ของร้าน) */
+.btn-secondary-action {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FFF0F5 100%);
+  color: #8B344D;
+  border: 2.5px solid #8B344D;
+  box-shadow:
+    0 4px 0 #8B344D,
+    0 8px 16px rgba(139, 52, 77, 0.13),
+    inset 0 2.5px 0 #FFFFFF;
+}
+
+.btn-secondary-action::before {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.btn-secondary-action::after {
+  border-color: rgba(214, 51, 108, 0.34);
+}
+
+.btn-secondary-action .btn-icon {
+  background: #FFE3EE;
+  border-color: #FFB2CE;
+  color: var(--cherry-deep);
+}
+
+.btn-secondary-action:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFE6F0 100%);
+  box-shadow:
+    0 6px 0 #8B344D,
+    0 11px 20px rgba(139, 52, 77, 0.18),
+    inset 0 2.5px 0 #FFFFFF;
+}
+
+.btn-secondary-action:active {
+  transform: translateY(3.5px);
+  box-shadow:
+    0 1px 0 #8B344D,
+    0 3px 8px rgba(139, 52, 77, 0.12);
+}
+
+/* ปุ่ม LINE สไตล์เขียวมิ้นต์พาสเทลเส้นวาดมือ (ไม่โดดจากธีมเบเกอรี่) */
+.btn-line-cta {
+  background: linear-gradient(180deg, #5DE592 0%, #1DC460 100%);
+  color: #FFFFFF;
+  border: 2.5px solid #206B3E;
+  box-shadow:
+    0 4px 0 #206B3E,
+    0 9px 18px rgba(32, 107, 62, 0.2),
+    inset 0 2.5px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-line-cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 #206B3E,
+    0 12px 22px rgba(32, 107, 62, 0.26),
+    inset 0 2.5px 0 rgba(255, 255, 255, 0.55);
+}
+
+.btn-line-cta:active {
+  transform: translateY(3.5px);
+  box-shadow:
+    0 1px 0 #206B3E,
+    0 3px 8px rgba(32, 107, 62, 0.18);
+}
+
+.btn-memo-copy {
+  max-width: 320px;
+}
+
+.btn-glossy:disabled,
+.btn-glossy.is-disabled {
+  background: linear-gradient(180deg, #E8DDE1 0%, #CFC0C6 100%);
+  color: #FFFFFF;
+  border-color: #9E8A91;
+  box-shadow: 0 3px 0 #9E8A91;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+/* --- ทางเลือกสไตล์ปุ่มที่ 2: ริบบิ้นผ้าตาราง Gingham (เปลี่ยนได้จากหลังบ้าน) --- */
+body[data-button-style="ribbon"] .btn-glossy {
+  border-radius: 999px;
+  border: 3px solid #FFFFFF;
+  background-color: var(--cherry-primary);
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 50%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.16) 50%, transparent 50%);
+  background-size: 16px 16px;
+  box-shadow: 0 4px 0 var(--cherry-deep), 0 8px 18px rgba(200, 39, 79, 0.24);
+}
+body[data-button-style="ribbon"] .btn-secondary-action {
+  background-color: #FFF0F6;
+  color: var(--cherry-deep);
+  border-color: #FF9EC0;
+  background-image:
+    linear-gradient(90deg, rgba(255, 184, 208, 0.28) 50%, transparent 50%),
+    linear-gradient(rgba(255, 184, 208, 0.28) 50%, transparent 50%);
+  background-size: 14px 14px;
+  box-shadow: 0 4px 0 #F0A3BF, 0 8px 16px rgba(214, 51, 108, 0.14);
+}
+body[data-button-style="ribbon"] .btn-line-cta {
+  background-color: #16C15B;
+  border-color: #FFFFFF;
+  box-shadow: 0 4px 0 #09893C, 0 8px 18px rgba(6, 199, 85, 0.24);
+}
+
+/* --- ทางเลือกสไตล์ปุ่มที่ 3: มาการองชมพูนุ่มนวล (เปลี่ยนได้จากหลังบ้าน) --- */
+body[data-button-style="macaron"] .btn-glossy {
+  border-radius: 999px;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 5px 0 #AD1E4E, 0 10px 20px rgba(214, 51, 108, 0.22);
+}
+body[data-button-style="macaron"] .btn-secondary-action {
+  border: 2.5px solid #FF9EC0;
+  box-shadow: 0 5px 0 #F0A3BF, 0 8px 16px rgba(214, 51, 108, 0.14);
+}
+body[data-button-style="macaron"] .btn-line-cta {
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 5px 0 #048939, 0 10px 20px rgba(6, 199, 85, 0.24);
+}
+
+/* ตัวช่วยเปิด/ปิดการแสดงผลจากหลังบ้าน */
+body.hide-floating-decor .floating-decorations {
+  display: none !important;
+}
+
+body.hide-stickers .sticker-img,
+body.hide-stickers .step-sticker-wrap,
+body.hide-stickers .footer-sticker-village {
+  display: none !important;
+}
+
+body.hide-gingham-bg {
+  background-image: radial-gradient(circle at 15% 15%, rgba(255, 214, 229, 0.45) 0%, transparent 50%) !important;
+}
+
+/* ==========================================================================
+   4, 5, 6. แท็บแยกประเภท & การ์ดช่องทางการชำระเงิน
+   ========================================================================== */
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  padding: 8px 17px;
+  border-radius: 18px;
+  border: 2px solid #B6637D;
+  background: linear-gradient(180deg, #FFFDFB 0%, #FFF1F6 100%);
+  color: #8B344D;
+  font-family: var(--font-display);
+  font-size: 0.89rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #B6637D, 0 5px 12px rgba(139, 52, 77, 0.08);
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.tab-btn:hover {
+  transform: translateY(-2px);
+  background: #FFEAF2;
+  box-shadow: 0 4.5px 0 #B6637D, 0 8px 14px rgba(139, 52, 77, 0.14);
+}
+
+.tab-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #B6637D;
+}
+
+.tab-btn.active {
+  border-color: #8B344D;
+  background: linear-gradient(180deg, #FF83AE 0%, var(--cherry-primary) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 3.5px 0 #8B344D, 0 8px 16px rgba(139, 52, 77, 0.22);
+}
+
+.tab-btn.active:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #8B344D, 0 10px 18px rgba(139, 52, 77, 0.26);
+}
+
+.payment-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.payment-card {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: var(--radius-xl);
+  border: var(--border-white-thick);
+  padding: 20px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.payment-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--pink-pastel);
+  pointer-events: none;
+}
+
+.payment-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(200, 39, 79, 0.16);
+}
+
+.payment-card.is-hidden {
+  display: none;
+}
+
+/* สถานะปิดชั่วคราว */
+.payment-card.is-closed {
+  opacity: 0.84;
+  background: #FAF4F6;
+}
+
+.payment-card.is-closed .qr-image,
+.payment-card.is-closed .number-highlight-box {
+  filter: grayscale(0.75);
+  opacity: 0.65;
+}
+
+.disabled-notice {
+  background: #FFF1F4;
+  border: 2px dashed #E89BB5;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--cherry-dark);
+  text-align: center;
+  font-weight: 500;
+}
+
+.card-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.channel-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(214, 51, 108, 0.2);
+}
+
+.pill-qr {
+  background: linear-gradient(135deg, #FF6496, var(--cherry-deep));
+}
+
+.pill-kplus {
+  background: linear-gradient(135deg, #EF5B8E, var(--cherry-primary));
+}
+
+.pill-wallet {
+  background: linear-gradient(135deg, #FF7096, #D6336C);
+}
+
+.channel-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+}
+
+.status-online {
+  background: #E9FBF0;
+  color: #12803C;
+  border: 1px solid #BCEFD0;
+}
+
+.status-offline {
+  background: #FFE8EE;
+  color: #B4234E;
+  border: 1px solid #F7BDD0;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.card-header-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.channel-icon-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 6px 14px rgba(214, 51, 108, 0.14);
+  flex-shrink: 0;
+}
+
+.badge-kbank {
+  background: linear-gradient(145deg, #D9F7E1, #B6ECC5);
+}
+
+.badge-wallet {
+  background: linear-gradient(145deg, #FFE4D1, #FFD0B3);
+}
+
+.channel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cherry-deep);
+}
+
+.channel-sub {
+  margin: 2px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* ส่วนแสดง QR Code */
+.qr-showcase-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 14px 14px;
+  border-radius: 24px;
+  background-color: #FFF0F6;
+  background-image:
+    linear-gradient(90deg, rgba(214, 51, 108, 0.09) 50%, transparent 50%),
+    linear-gradient(rgba(214, 51, 108, 0.09) 50%, transparent 50%);
+  background-size: 20px 20px;
+  border: 2.5px solid var(--pink-pastel);
+}
+
+.qr-script-badge {
+  position: absolute;
+  top: -12px;
+  right: 16px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cherry-deep);
+  background: #FFFFFF;
+  padding: 2px 14px;
+  border-radius: var(--radius-pill);
+  border: 2.5px solid var(--pink-mid);
+  box-shadow: 0 4px 10px rgba(200, 39, 79, 0.16);
+}
+
+.qr-frame {
+  width: 215px;
+  max-width: 100%;
+  padding: 10px;
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 3px solid var(--pink-mid);
+  box-shadow: 0 8px 20px rgba(214, 51, 108, 0.16);
+}
+
+.qr-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+.qr-bunny-ear {
+  margin-top: 8px;
+  font-size: 1.05rem;
+}
+
+/* กล่องแสดงเลขบัญชีเด่นๆ */
+.number-highlight-box {
+  background: linear-gradient(135deg, #FFF5F9 0%, #FFEBF3 100%);
+  border: 2.5px solid var(--pink-mid);
+  border-radius: 20px;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.number-caption {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.account-number-display {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--cherry-deep);
+  word-break: break-word;
+}
+
+/* รายละเอียดชื่อบัญชี & โน้ตสลิปในการ์ด */
+.account-detail-box {
+  background: #FFF9FC;
+  border-radius: 16px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--pink-pastel);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.87rem;
+}
+
+.detail-label {
+  color: var(--text-muted);
+}
+
+.detail-value {
+  color: var(--text-main);
+  text-align: right;
+}
+
+.text-cherry {
+  color: var(--cherry-deep);
+}
+
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   8. ขั้นตอนการชำระเงิน (4 ขั้น)
+   ========================================================================== */
+.steps-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.step-card {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  border: var(--border-white-thick);
+  box-shadow: var(--shadow-soft);
+  padding: 20px 14px 16px;
+  text-align: center;
+  outline: 2px solid var(--pink-pastel);
+  outline-offset: -4px;
+}
+
+.step-num-badge {
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #FF699B, var(--cherry-deep));
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: grid;
+  place-items: center;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 4px 10px rgba(200, 39, 79, 0.25);
+}
+
+.step-emoji {
+  font-size: 1.85rem;
+  margin-bottom: 6px;
+}
+
+.step-title {
+  margin: 0 0 5px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--cherry-deep);
+}
+
+.step-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   9. ส่วนส่งสลิป & ข้อความแจ้งโอนสำเร็จรูป
+   ========================================================================== */
+.slip-card {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: var(--radius-xl);
+  border: var(--border-white-thick);
+  box-shadow: var(--shadow-card);
+  padding: 24px 18px;
+  outline: 2px solid var(--pink-pastel);
+  outline-offset: -5px;
+}
+
+.slip-card-decor {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  letter-spacing: 6px;
+}
+
+.slip-builder-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.slip-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-row-2col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.cute-input,
+.cute-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 16px;
+  border: 2px solid var(--pink-mid);
+  background: #FFF9FC;
+  color: var(--text-main);
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.cute-input:focus,
+.cute-textarea:focus {
+  outline: none;
+  border-color: var(--cherry-primary);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(214, 51, 108, 0.14);
+}
+
+.slip-template-preview-box {
+  background: linear-gradient(145deg, #FFF4F9 0%, #FFEAF3 100%);
+  border: 2.5px dashed var(--pink-mid);
+  border-radius: 22px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preview-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.preview-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--cherry-deep);
+}
+
+.preview-hint {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.cute-textarea {
+  resize: vertical;
+  min-height: 145px;
+  line-height: 1.55;
+  background: #FFFFFF;
+}
+
+.slip-action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   10. เงื่อนไขการชำระเงิน
+   ========================================================================== */
+.conditions-card {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: var(--radius-xl);
+  border: var(--border-white-thick);
+  box-shadow: var(--shadow-soft);
+  padding: 22px 18px;
+  outline: 2px solid var(--pink-pastel);
+  outline-offset: -5px;
+}
+
+.conditions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.condition-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: #FFF7FB;
+  border: 1.5px solid var(--pink-pastel);
+  font-size: 0.88rem;
+}
+
+.condition-icon {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.condition-item strong {
+  color: var(--cherry-deep);
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* ==========================================================================
+   11. FAQ (ขยาย/ยุบได้ด้วย HTML <details>)
+   ========================================================================== */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: #FFFFFF;
+  border-radius: 22px;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 6px 18px rgba(214, 51, 108, 0.1);
+  outline: 2px solid var(--pink-pastel);
+  outline-offset: -4px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.faq-item[open] {
+  box-shadow: 0 10px 24px rgba(214, 51, 108, 0.16);
+}
+
+.faq-question {
+  list-style: none;
+  cursor: pointer;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--cherry-deep);
+  user-select: none;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-toggle-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.faq-item[open] .faq-toggle-icon {
+  transform: rotate(180deg);
+  background: var(--pink-pastel);
+}
+
+.faq-answer {
+  padding: 0 18px 16px;
+  font-size: 0.89rem;
+  color: var(--text-main);
+  border-top: 1.5px dashed var(--pink-pastel);
+  padding-top: 12px;
+}
+
+/* ==========================================================================
+   12. FOOTER
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  margin-top: 24px;
+  background: linear-gradient(180deg, #FFE6F0 0%, #FFD6E5 100%);
+  padding: 36px 0 28px;
+  border-top: 4px solid #FFFFFF;
+  text-align: center;
+}
+
+.footer-cloud-border {
+  position: absolute;
+  top: -18px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background-image:
+    radial-gradient(circle at 20px 20px, #FFFFFF 16px, transparent 17px);
+  background-size: 40px 20px;
+  background-repeat: repeat-x;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--cherry-deep);
+}
+
+.footer-tagline {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  background: #FFFFFF;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--pink-mid);
+  font-size: 0.84rem;
+  color: var(--text-main);
+  box-shadow: 0 4px 10px rgba(214, 51, 108, 0.1);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
+}
+
+.social-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--cherry-primary);
+}
+
+.footer-bottom-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.footer-copyright {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer-admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #FFFDFB 0%, #FFE9F2 100%);
+  border: 2px solid #8B344D;
+  color: #8B344D;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #8B344D, 0 5px 12px rgba(139, 52, 77, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.footer-admin-btn:hover {
+  transform: translateY(-2px);
+  background: #FFFFFF;
+  box-shadow: 0 4.5px 0 #8B344D, 0 8px 16px rgba(139, 52, 77, 0.18);
+}
+
+.footer-admin-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8B344D;
+}
+
+/* ==========================================================================
+   Toast แจ้งเตือนคัดลอกแล้ว & เอฟเฟกต์ประกาย (Sparkle Particles)
+   ========================================================================== */
+.toast-notification {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translate(-50%, 120px) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--cherry-deep) 0%, var(--cherry-primary) 100%);
+  color: #FFFFFF;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 12px 28px rgba(155, 27, 67, 0.35);
+  max-width: calc(100vw - 28px);
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+}
+
+.toast-notification.show {
+  transform: translate(-50%, 0) scale(1);
+  opacity: 1;
+}
+
+.toast-icon {
+  font-size: 1.4rem;
+}
+
+.toast-text-group {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.toast-title {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+}
+
+.toast-detail {
+  font-size: 0.78rem;
+  opacity: 0.92;
+}
+
+/* ประกายวิ้งตอนกดคัดลอก */
+.copy-sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  font-size: 1.05rem;
+  animation: sparkleBurst 0.75s ease-out forwards;
+  user-select: none;
+}
+
+@keyframes sparkleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(24deg);
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Desktop)
+   ========================================================================== */
+@media (min-width: 640px) {
+  .cloud-warnings-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .memo-inner-white {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    padding: 16px 22px;
+  }
+
+  .btn-memo-copy {
+    width: auto;
+    min-width: 220px;
+  }
+
+  .form-row-2col {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .conditions-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 820px) {
+  .hero-card {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .hero-banner-frame {
+    margin: 0;
+  }
+
+  .hero-text-box {
+    text-align: left;
+    padding: 24px;
+  }
+
+  .hero-title-badge {
+    justify-content: flex-start;
+  }
+
+  .hero-title {
+    font-size: 2.15rem;
+  }
+
+  .hero-subtitle {
+    margin-left: 0;
+  }
+
+  .payment-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .slip-builder-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* ==========================================================================
+   Custom Bakery-Cat Sticker Decorations (สติกเกอร์น้องแมวเบเกอรี่ที่ลูกค้าส่งมา)
+   ========================================================================== */
+.sticker-img {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  /* เงาขอบขาวนุ่มสไตล์สติกเกอร์ไดคัต */
+  filter:
+    drop-shadow(0 0 2px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 6px 12px rgba(180, 48, 86, 0.18));
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 1. สติกเกอร์ลอยพื้นหลัง (ซ่อนไม่ให้รกบนจอมือถือเล็ก แสดงน่ารักๆ บนจอใหญ่) */
+.float-sticker {
+  opacity: 0.28;
+  width: 66px;
+  height: auto;
+  filter: drop-shadow(0 4px 10px rgba(214, 51, 108, 0.14));
+}
+
+.float-candle-1 { top: 18%; left: 1.5%; width: 34px; animation-delay: 0.4s; }
+.float-charms-1 { top: 34%; right: 1.5%; width: 72px; animation-delay: 1.6s; }
+.float-tin-1 { top: 66%; left: 1.5%; width: 76px; animation-delay: 2.3s; }
+.float-cat-1 { top: 81%; right: 2%; width: 72px; animation-delay: 1.1s; }
+
+@media (max-width: 1080px) {
+  .float-sticker {
+    opacity: 0.16;
+    width: 50px;
+  }
+  .float-candle-1 { width: 26px; }
+}
+
+/* 2. โลโก้น้องแมวขนมปังบน Header */
+.brand-cherry-icon {
+  overflow: visible;
+  padding: 2px;
+}
+
+.brand-sticker-avatar {
+  width: 36px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(180, 48, 86, 0.22));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.brand-logo:hover .brand-sticker-avatar {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+/* 3. สติกเกอร์บน Hero Card */
+.hero-charms-sticker {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 78px;
+  height: auto;
+  z-index: 4;
+  --rot: 7deg;
+  transform: rotate(7deg);
+  animation: gentleBob 5.2s ease-in-out infinite;
+}
+
+.hero-mascot-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+  margin-bottom: -4px;
+}
+
+.hero-cookie-cat-sticker {
+  width: 136px;
+  height: auto;
+  animation: gentleBob 5.8s ease-in-out infinite;
+  animation-delay: 0.7s;
+}
+
+/* 4. น้องแมวเพรทเซลเกาะมุมกล่องบันทึกช่วยจำ */
+.memo-mascot-sticker {
+  position: absolute;
+  top: -28px;
+  left: 10px;
+  width: 68px;
+  height: auto;
+  z-index: 3;
+  --rot: -6deg;
+  transform: rotate(-6deg);
+  animation: gentleBob 5.5s ease-in-out infinite;
+}
+
+.gingham-memo-card {
+  margin-top: 14px;
+}
+
+.memo-header {
+  padding-left: 68px;
+}
+
+/* 5. น้องแมวที่ครอบหูคุกกี้ใต้ QR Code */
+.qr-sticker-buddy {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.qr-buddy-img {
+  width: 78px;
+  height: auto;
+  animation: gentleBob 4.8s ease-in-out infinite;
+}
+
+/* 6. สติกเกอร์ประจำ 4 ขั้นตอนการชำระเงิน */
+.step-sticker-wrap {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0 8px;
+}
+
+.step-sticker-img {
+  max-height: 74px;
+  max-width: 108px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 2px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 5px 10px rgba(180, 48, 86, 0.16));
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.step-card:hover .step-sticker-img {
+  transform: translateY(-4px) scale(1.07);
+}
+
+/* 7. สติกเกอร์ตกแต่งบนการ์ดแจ้งโอน & ส่งสลิป */
+.slip-stickers-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  margin-top: -6px;
+  margin-bottom: 6px;
+}
+
+.slip-sticker-left {
+  width: 82px;
+  height: auto;
+  transform: rotate(-4deg);
+}
+
+.slip-sticker-right {
+  width: 34px;
+  height: auto;
+  transform: rotate(6deg);
+}
+
+/* 8. กล่องคุกกี้บนมุมขวาของการ์ดเงื่อนไข */
+.conditions-sticker-top {
+  position: absolute;
+  top: -22px;
+  right: 14px;
+  width: 74px;
+  height: auto;
+  transform: rotate(8deg);
+  z-index: 3;
+}
+
+/* 9. น้องแมวขนมปังโผล่ทักทายเหนือหัวข้อ FAQ */
+.faq-header-with-sticker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.faq-mascot-sticker {
+  width: 72px;
+  height: auto;
+  margin-bottom: 4px;
+  animation: gentleBob 5s ease-in-out infinite;
+}
+
+/* 10. หมู่บ้านน้องแมวเบเกอรี่เหนือ Footer */
+.footer-sticker-village {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  margin-top: -12px;
+  margin-bottom: 4px;
+}
+
+.footer-village-item {
+  height: 68px;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer-village-wide {
+  height: 60px;
+}
+
+/* 11. ไอคอนสติกเกอร์น้องแมวใน Toast คัดลอกแล้ว */
+.toast-sticker-icon {
+  width: 38px;
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 2px #FFFFFF);
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(var(--rot, 0deg));
+  }
+}
+
+@media (min-width: 820px) {
+  .hero-charms-sticker {
+    width: 98px;
+    top: 10px;
+    right: 12px;
+  }
+
+  .hero-mascot-row {
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+
+  .hero-cookie-cat-sticker {
+    width: 156px;
+  }
+
+  .memo-mascot-sticker {
+    width: 80px;
+    top: -32px;
+    left: 16px;
+  }
+
+  .memo-header {
+    padding-left: 88px;
+  }
+
+  .conditions-sticker-top {
+    width: 88px;
+    top: -26px;
+    right: 20px;
+  }
+
+  .footer-village-item {
+    height: 82px;
+  }
+
+  .footer-village-wide {
+    height: 72px;
+  }
+}
+
+/* ==========================================================================
+   Sweetiecherry Signature Receipt (ใบเสร็จเอกลักษณ์ประจำร้าน)
+   ========================================================================== */
+.receipt-showcase-wrap {
+  gap: 14px;
+}
+
+.cherry-receipt {
+  position: relative;
+  background: linear-gradient(180deg, #FFFDFB 0%, #FFF9FC 65%, #FFF4F8 100%);
+  padding: 0 18px 18px;
+  margin: 8px 0 10px;
+  color: var(--text-main);
+  box-shadow:
+    0 12px 26px rgba(190, 42, 82, 0.14),
+    0 2px 6px rgba(214, 51, 108, 0.08);
+  border-left: 1px solid rgba(255, 184, 208, 0.55);
+  border-right: 1px solid rgba(255, 184, 208, 0.55);
+}
+
+/* ขอบหยักฉีกกระดาษใบเสร็จด้านบนและด้านล่าง */
+.cherry-receipt::before,
+.cherry-receipt::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  height: 10px;
+  background-repeat: repeat-x;
+  background-size: 16px 10px;
+}
+
+.cherry-receipt::before {
+  top: -10px;
+  background-image: radial-gradient(circle at 8px 0, transparent 6px, #FF679A 6.5px);
+}
+
+.cherry-receipt::after {
+  bottom: -10px;
+  background-image: radial-gradient(circle at 8px 10px, transparent 6px, #FFF4F8 6.5px);
+  filter: drop-shadow(0 4px 3px rgba(190, 42, 82, 0.12));
+}
+
+/* แถบผ้าลายตาราง gingham หัวใบเสร็จ */
+.receipt-gingham-strip {
+  margin: 0 -18px 12px;
+  height: 18px;
+  background-color: #FF679A;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.42) 50%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.42) 50%, transparent 50%);
+  background-size: 14px 14px;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.85);
+}
+
+.receipt-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.receipt-mascot {
+  width: 88px;
+  height: auto;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 3px 6px rgba(190, 42, 82, 0.16));
+}
+
+.receipt-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.05rem;
+}
+
+.receipt-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--cherry-deep);
+  letter-spacing: 0.4px;
+}
+
+.receipt-brand-sub {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+}
+
+.receipt-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.receipt-meta-pill {
+  background: #FFF0F6;
+  color: var(--cherry-deep);
+  border: 1px solid var(--pink-mid);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-meta-time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* เส้นคั่นหัวใจเชอร์รี่ + รอยบากตั๋วซ้ายขวา */
+.receipt-divider {
+  position: relative;
+  margin: 14px 0 12px;
+  text-align: center;
+  border-top: 2px dashed var(--pink-mid);
+  height: 0;
+}
+
+.receipt-divider::before,
+.receipt-divider::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FFEFF6;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 184, 208, 0.55);
+}
+
+.receipt-divider::before {
+  left: -27px;
+}
+
+.receipt-divider::after {
+  right: -27px;
+}
+
+.divider-charm {
+  position: relative;
+  top: -11px;
+  background: #FFFBFD;
+  padding: 0 10px;
+  font-size: 0.76rem;
+  color: var(--cherry-primary);
+  letter-spacing: 2px;
+}
+
+/* รายการในใบเสร็จ */
+.receipt-rows {
+  margin: 0;
+  padding: 4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.receipt-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.85rem;
+  border-bottom: 1px dotted rgba(214, 51, 108, 0.22);
+  padding-bottom: 6px;
+}
+
+.receipt-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.receipt-row dt {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.receipt-row dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+.receipt-row dd.is-placeholder {
+  color: #C995A8;
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* แถบโน้ตสลิปสไตล์ตั๋วเบเกอรี่ */
+.receipt-memo-ticket {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background-color: #FFF2F7;
+  background-image:
+    linear-gradient(90deg, rgba(255, 184, 208, 0.28) 50%, transparent 50%),
+    linear-gradient(rgba(255, 184, 208, 0.28) 50%, transparent 50%);
+  background-size: 14px 14px;
+  border: 1.5px dashed var(--cherry-primary);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ticket-label {
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+}
+
+.ticket-value {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--cherry-deep);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+  padding: 2px 8px;
+  align-self: center;
+}
+
+.receipt-divider-dots {
+  margin: 13px 0 11px;
+  border-top: 2px dotted var(--pink-mid);
+}
+
+/* ยอดรวม + ตราปั๊มเชอร์รี่เอกลักษณ์ร้าน */
+.receipt-total-block {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 68px;
+}
+
+.receipt-total-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.total-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  color: var(--text-muted);
+}
+
+.total-amount {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--cherry-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ตราปั๊มยางสีแดงเชอร์รี่ */
+.cherry-rubber-stamp {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(214, 51, 108, 0.72);
+  outline: 1.5px dashed rgba(214, 51, 108, 0.65);
+  outline-offset: -6px;
+  background: rgba(255, 240, 246, 0.55);
+  color: var(--cherry-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(-12deg);
+  flex-shrink: 0;
+  user-select: none;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+}
+
+.stamp-top,
+.stamp-bot {
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1.1;
+}
+
+.stamp-mid {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  line-height: 1.15;
+  margin: 2px 0;
+}
+
+/* บาร์โค้ด & ข้อความขอบคุณท้ายใบเสร็จ */
+.receipt-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1.5px dashed var(--pink-mid);
+  text-align: center;
+}
+
+.receipt-barcode {
+  height: 26px;
+  width: 78%;
+  max-width: 240px;
+  margin: 0 auto 7px;
+  opacity: 0.78;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #7A2E45 0 2px,
+    transparent 2px 4px,
+    #7A2E45 4px 7px,
+    transparent 7px 9px,
+    #C8274F 9px 10px,
+    transparent 10px 13px,
+    #7A2E45 13px 16px,
+    transparent 16px 18px,
+    #7A2E45 18px 19px,
+    transparent 19px 22px
+  );
+  border-radius: 3px;
+}
+
+.receipt-thankyou {
+  margin: 0;
+  font-family: var(--font-accent);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.receipt-btn-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 480px) {
+  .receipt-btn-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: เคารพการตั้งค่าลดการเคลื่อนไหว (prefers-reduced-motion)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .float-item,
+  .hero-charms-sticker,
+  .hero-cookie-cat-sticker,
+  .memo-mascot-sticker,
+  .qr-buddy-img,
+  .faq-mascot-sticker {
+    animation: none !important;
+  }
+
+  .btn-glossy,
+  .shortcut-pill,
+  .tab-btn,
+  .payment-card,
+  .cloud-badge,
+  .social-chip,
+  .faq-toggle-icon,
+  .toast-notification,
+  .sticker-img,
+  .step-sticker-img,
+  .brand-sticker-avatar {
+    transition: none !important;
+  }
+
+  .copy-sparkle {
+    display: none !important;
+  }
+}

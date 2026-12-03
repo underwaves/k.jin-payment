@@ -1,0 +1,10 @@
+{
+  "name": "sweetiecherry-payment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "sweetiecherry single-page payment website deployed on Cloudflare Workers",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  // ชื่อ Worker บน Cloudflare: https://sweetiecherry-payment.wo-nad.workers.dev
+  "name": "sweetiecherry-payment",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-04-01",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    // โฟลเดอร์ที่เก็บไฟล์หน้าเว็บและหน้าแอดมิน (/admin)
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    {
+      // เก็บข้อมูลร้านที่แก้ไขจากหลังบ้าน + รูป QR/แบนเนอร์ที่อัปโหลด
+      "binding": "PAYMENT_CONFIG",
+      "id": "9bf1679185aa463594b01f9b00b412a4"
+    }
+  ]
+}
